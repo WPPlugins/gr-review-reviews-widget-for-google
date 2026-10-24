@@ -1,0 +1,57 @@
+<?php
+/**
+ * Shortcode Handler for Google Reviews Widget
+ *
+ * @package GR_Review_Reviews_Widget_For_Google
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+class GRREVIEW_Shortcode {
+
+    /**
+     * Initialize shortcode
+     */
+    public static function init() {
+        add_shortcode( 'grreview_google_reviews', array( __CLASS__, 'render_shortcode' ) );
+        add_shortcode( 'grreview_reviews', array( __CLASS__, 'render_shortcode' ) ); // Alias
+        add_shortcode( 'gr_google_reviews', array( __CLASS__, 'render_shortcode' ) ); // Backwards compatibility alias
+    }
+
+    /**
+     * Render the reviews widget shortcode
+     *
+     * @param array $atts Shortcode attributes.
+     * @return string HTML output.
+     */
+    public static function render_shortcode( $atts ) {
+        $atts = shortcode_atts(
+            array(
+                'id'         => 'preset_dental',
+                'layout'     => 'carousel',
+                'theme'      => 'light',
+                'min_rating' => '4',
+                'class'      => '',
+            ),
+            $atts,
+            'grreview_google_reviews'
+        );
+
+        // Sanitize attributes
+        $widget_id   = sanitize_text_field( $atts['id'] );
+        $layout      = sanitize_text_field( $atts['layout'] );
+        $theme       = sanitize_text_field( $atts['theme'] );
+        $min_rating  = sanitize_text_field( $atts['min_rating'] );
+        $extra_class = sanitize_html_class( $atts['class'] );
+
+        // Enqueue frontend scripts and styles
+        wp_enqueue_style( 'grreview-widget-style' );
+        wp_enqueue_script( 'grreview-widget-script' );
+
+        $output  = '<div class="gr-reviews-wp-wrapper ' . esc_attr( $extra_class ) . '">';
+        $output .= '<div id="gr-review-widget" data-widget-id="' . esc_attr( $widget_id ) . '" data-layout="' . esc_attr( $layout ) . '" data-theme="' . esc_attr( $theme ) . '" data-min-rating="' . esc_attr( $min_rating ) . '"></div>';
+        $output .= '</div>';
+
+        return $output;
+    }
+}

@@ -1,0 +1,167 @@
+/**
+ * WordPress Admin Styles for Google Reviews Widget
+ */
+.gr-admin-wrap {
+    max-width: 1240px;
+    margin: 20px 20px 0 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+.gr-admin-header {
+    background: #ffffff;
+    border: 1px solid #c3c4c7;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.gr-admin-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.gr-admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.gr-admin-logo {
+    width: 44px;
+    height: 44px;
+    background: #2271b1;
+    color: #ffffff;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.gr-admin-brand h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1d2327;
+}
+
+.gr-admin-subtitle {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #646970;
+}
+
+.gr-admin-top-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* 2-Column Grid */
+.gr-admin-grid {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 960px) {
+    .gr-admin-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Cards */
+.gr-card {
+    background: #ffffff;
+    border: 1px solid #c3c4c7;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.gr-card h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1d2327;
+}
+
+.gr-card-desc {
+    margin: 0 0 14px;
+    font-size: 12px;
+    color: #646970;
+    line-height: 1.5;
+}
+
+/* Shortcode Box */
+.gr-shortcode-box {
+    display: flex;
+    gap: 8px;
+}
+
+/* Form Groups */
+.gr-form-group {
+    margin-bottom: 14px;
+}
+
+.gr-form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1d2327;
+    margin-bottom: 4px;
+}
+
+/* Preview Column */
+.gr-preview-card {
+    position: sticky;
+    top: 40px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.gr-preview-header {
+    background: #f6f7f7;
+    padding: 12px 18px;
+    border-bottom: 1px solid #c3c4c7;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.gr-live-indicator {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    display: inline-block;
+}
+
+.gr-dot-solid {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #10b981;
+}
+
+.gr-preview-stage {
+    padding: 24px;
+    min-height: 400px;
+    background: #fafafa;
+}
+
+.gr-preview-footer {
+    padding: 10px 18px;
+    background: #ffffff;
+    border-top: 1px solid #c3c4c7;
+    font-size: 11px;
+    color: #646970;
+}

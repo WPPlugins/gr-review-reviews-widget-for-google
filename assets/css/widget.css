@@ -1,0 +1,19 @@
+/**
+ * Google Reviews Widget - WordPress Frontend Styles
+ */
+.gr-reviews-wp-wrapper {
+    margin: 1.5em 0;
+    max-width: 100%;
+    clear: both;
+}
+
+/* Ensure container plays nicely with standard WordPress theme styles */
+.gr-reviews-wp-wrapper .grr-widget-container {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Widget Sidebar overrides */
+.widget .gr-reviews-wp-wrapper {
+    margin: 0.5em 0;
+}

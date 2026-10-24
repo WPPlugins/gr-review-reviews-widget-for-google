@@ -1,0 +1,35 @@
+# Copyright (C) 2026 BestHelpTool
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: GR Review – Reviews Widget for Google 1.0.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gr-review-reviews-widget-for-google\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-16T18:30:00+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.8.1\n"
+"X-Domain: gr-review-reviews-widget-for-google\n"
+
+#. Plugin Name of the plugin
+msgid "GR Review – Reviews Widget for Google"
+msgstr ""
+
+#. Plugin URI of the plugin
+msgid "https://besthelptool.site/grreview/"
+msgstr ""
+
+#. Description of the plugin
+msgid "Embed responsive customer testimonials and Google star ratings on your WordPress site. Includes Carousel, Masonry Grid, List, Floating Badge, and Compact Pill formats with zero page speed penalty."
+msgstr ""
+
+#. Author of the plugin
+msgid "BestHelpTool"
+msgstr ""
+
+#. Author URI of the plugin
+msgid "https://besthelptool.site/"
+msgstr ""
