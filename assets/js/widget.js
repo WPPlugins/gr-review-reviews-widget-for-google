@@ -683,6 +683,7 @@
     }
 
     function renderWidget(container, config) {
+        injectStyles();
         var layout = config.layout || 'carousel';
         var theme = config.theme || 'light';
         var starColor = config.star_color || '#fbbc04';

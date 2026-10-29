@@ -3,7 +3,7 @@
  * Plugin Name: GR Review – Reviews Widget for Google
  * Plugin URI: https://besthelptool.com/grreview/
  * Description: Embed responsive customer testimonials and Google star ratings on your WordPress site. Includes Carousel, Masonry Grid, List, Floating Badge, and Compact Pill formats with zero page speed penalty.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Requires at least: 5.6
  * Requires PHP: 7.4
  * Author: BestHelpTool
@@ -19,7 +19,7 @@
 defined( 'ABSPATH' ) || exit;
 
 // Define Plugin Constants with unique >=4 character prefix
-define( 'GRREVIEW_VERSION', '1.0.1' );
+define( 'GRREVIEW_VERSION', '1.0.2' );
 define( 'GRREVIEW_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GRREVIEW_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'GRREVIEW_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
@@ -148,9 +148,9 @@ final class GRREVIEW_Google_Reviews_Plugin {
      * @return array
      */
     public function add_settings_link( $links ) {
-        $settings_link = '<a href="' . esc_url( admin_url( 'admin.php?page=grreview-google-reviews' ) ) . '">' . esc_html__( 'Settings', 'gr-review-reviews-widget-for-google' ) . '</a>';
-        $studio_link   = '<a href="https://besthelptool.com/" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Cloud Studio ↗', 'gr-review-reviews-widget-for-google' ) . '</a>';
-        $hub_link      = '<a href="https://besthelptool.com/" target="_blank" rel="noopener noreferrer">' . esc_html__( 'More Tools ↗', 'gr-review-reviews-widget-for-google' ) . '</a>';
+        $settings_link = '<a href="' . esc_url( admin_url( 'admin.php?page=grreview-google-reviews' ) ) . '">' . esc_html__( '⚙️ Settings', 'gr-review-reviews-widget-for-google' ) . '</a>';
+        $studio_link   = '<a href="https://besthelptool.com/" target="_blank" rel="noopener noreferrer">' . esc_html__( '🚀 Cloud Studio ↗', 'gr-review-reviews-widget-for-google' ) . '</a>';
+        $hub_link      = '<a href="https://besthelptool.com/protools/" target="_blank" rel="noopener noreferrer">' . esc_html__( '🛠️ More Pro Tools ↗', 'gr-review-reviews-widget-for-google' ) . '</a>';
         array_unshift( $links, $hub_link );
         array_unshift( $links, $studio_link );
         array_unshift( $links, $settings_link );
