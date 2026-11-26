@@ -4,7 +4,7 @@ Donate link: https://besthelptool.com/
 Tags: google-reviews, reviews-widget, google-business-reviews, testimonials, customer-reviews
 Requires at least: 5.6
 Tested up to: 7.1.5
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -196,6 +196,11 @@ Yes! Use the built-in rating filter to display only 4-star and 5-star reviews, o
 
 == Changelog ==
 
+= 1.0.5 =
+* Feature: Added in-dashboard "Manually Enter Reviews" builder.
+* Users can now create, manage, and display custom customer reviews and star ratings.
+* Instant offline live preview rendering for manual testimonials across Carousel, Grid, List, and Badge layouts.
+
 = 1.0.4 =
 * Compatibility: Fully tested and certified compatible up to WordPress 7.1.5.
 * Removed outdated version notice.
@@ -227,6 +232,9 @@ Yes! Use the built-in rating filter to display only 4-star and 5-star reviews, o
 * Shortcode `[grreview_google_reviews]` with customizable layout attributes.
 
 == Upgrade Notice ==
+
+= 1.0.5 =
+* Adds full in-admin manual review entry builder to create and display custom reviews.
 
 = 1.0.4 =
 * Fully certified and tested with WordPress 7.1.5.

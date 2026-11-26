@@ -645,6 +645,17 @@
             return;
         }
 
+        // Manual Reviews fallback
+        if (widgetId === 'manual') {
+            var manualData = JSON.parse(JSON.stringify(PRESETS.preset_dental));
+            manualData.business_name = 'Verified Customer Reviews';
+            if (container.getAttribute('data-layout')) manualData.layout = container.getAttribute('data-layout');
+            if (container.getAttribute('data-theme')) manualData.theme = container.getAttribute('data-theme');
+            if (container.getAttribute('data-min-rating')) manualData.min_rating = container.getAttribute('data-min-rating');
+            renderWidget(container, manualData);
+            return;
+        }
+
         // Fetch custom widget config from API
         var apiUrl = scriptBaseUrl + '/api.php?action=get_widget&id=' + encodeURIComponent(widgetId);
         var xhr = new XMLHttpRequest();

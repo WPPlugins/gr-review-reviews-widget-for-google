@@ -16,6 +16,76 @@ class GRREVIEW_Admin {
         add_action( 'admin_menu', array( __CLASS__, 'add_admin_menu' ) );
         add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_admin_assets' ) );
         add_action( 'wp_ajax_grreview_save_place_id', array( __CLASS__, 'ajax_save_place_id' ) );
+        add_action( 'wp_ajax_grreview_save_manual_reviews', array( __CLASS__, 'ajax_save_manual_reviews' ) );
+    }
+
+    /**
+     * AJAX handler to save manually entered reviews
+     */
+    public static function ajax_save_manual_reviews() {
+        check_ajax_referer( 'grreview_admin_nonce', 'nonce' );
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_send_json_error( array( 'message' => 'Permission denied' ) );
+        }
+
+        $raw_reviews = wp_unslash( $_POST['reviews'] ?? '' );
+        $decoded = json_decode( $raw_reviews, true );
+        if ( ! is_array( $decoded ) ) {
+            $decoded = array();
+        }
+
+        $sanitized = array();
+        foreach ( $decoded as $r ) {
+            $author   = sanitize_text_field( $r['author'] ?? '' );
+            $text     = sanitize_textarea_field( $r['text'] ?? '' );
+            $date     = sanitize_text_field( $r['date'] ?? 'Recently' );
+            $rating   = floatval( $r['rating'] ?? 5 );
+            $verified = ! empty( $r['verified'] );
+
+            if ( ! empty( $author ) && ! empty( $text ) ) {
+                $sanitized[] = array(
+                    'author'   => $author,
+                    'rating'   => $rating,
+                    'date'     => $date,
+                    'verified' => $verified,
+                    'text'     => $text,
+                );
+            }
+        }
+
+        update_option( 'grreview_manual_reviews', $sanitized );
+
+        if ( isset( $_POST['source'] ) ) {
+            update_option( 'grreview_active_source', sanitize_text_field( wp_unslash( $_POST['source'] ) ) );
+        }
+
+        wp_send_json_success( array(
+            'reviews' => $sanitized,
+            'count'   => count( $sanitized ),
+            'message' => 'Manual reviews saved successfully'
+        ) );
+    }
+
+    /**
+     * Get default starter manual reviews
+     */
+    public static function get_default_manual_reviews() {
+        return array(
+            array(
+                'author'   => 'Sarah Jenkins',
+                'rating'   => 5,
+                'date'     => '2 days ago',
+                'verified' => true,
+                'text'     => 'Outstanding customer service and extraordinary quality! Completely exceeded our expectations. Best experience we have had.',
+            ),
+            array(
+                'author'   => 'Michael Chang',
+                'rating'   => 5,
+                'date'     => '1 week ago',
+                'verified' => true,
+                'text'     => 'Modern, punctual, and highly professional. Transparent communication and prompt turnaround. 5 stars without hesitation!',
+            ),
+        );
     }
 
     /**
@@ -70,10 +140,16 @@ class GRREVIEW_Admin {
         wp_enqueue_script( 'grreview-widget-engine', GRREVIEW_PLUGIN_URL . 'assets/js/widget.js', array(), $engine_ver, true );
         wp_enqueue_script( 'grreview-admin-js', GRREVIEW_PLUGIN_URL . 'assets/js/admin.js', array( 'jquery', 'grreview-widget-engine' ), $js_ver, true );
 
+        $manual_reviews = get_option( 'grreview_manual_reviews', self::get_default_manual_reviews() );
+        $active_source  = get_option( 'grreview_active_source', 'preset' );
+
         wp_localize_script( 'grreview-admin-js', 'grreviewAdminData', array(
             'ajax_url'       => admin_url( 'admin-ajax.php' ),
             'nonce'          => wp_create_nonce( 'grreview_admin_nonce' ),
             'saved_place_id' => get_option( 'grreview_connected_place_id', '' ),
+            'manual_reviews' => $manual_reviews,
+            'active_source'  => $active_source,
+            'site_name'      => get_bloginfo( 'name' ) ? get_bloginfo( 'name' ) : 'Verified Customer Reviews',
         ) );
     }
 
@@ -213,20 +289,24 @@ class GRREVIEW_Admin {
                         <div class="gr-form-group">
                             <label><?php esc_html_e( '2. Google Reviews Source:', 'gr-review-reviews-widget-for-google' ); ?></label>
 
-                            <!-- Source Tabs: Connect My Business vs Sample Demo Presets -->
+                            <!-- Source Tabs: 3 Options -->
                             <div style="display:flex; gap:8px; margin-bottom:12px;">
-                                <button type="button" class="gr-source-tab <?php echo !empty($saved_place_id) ? 'active' : ''; ?>" id="tabSourceCustom" data-target="custom" style="flex:1; padding:10px; border:2px solid <?php echo !empty($saved_place_id) ? '#2563eb' : '#e2e8f0'; ?>; border-radius:8px; background:<?php echo !empty($saved_place_id) ? '#eff6ff' : '#fff'; ?>; cursor:pointer; text-align:left;">
-                                    <div style="font-weight:700; font-size:13px; color:#1e293b;">📍 <?php esc_html_e( 'My Google Business', 'gr-review-reviews-widget-for-google' ); ?></div>
-                                    <div style="font-size:11px; color:#64748b;"><?php esc_html_e( 'Place ID or Custom Widget', 'gr-review-reviews-widget-for-google' ); ?></div>
+                                <button type="button" class="gr-source-tab active" id="tabSourceManual" data-target="manual" style="flex:1; padding:10px 8px; border:2px solid #2563eb; border-radius:8px; background:#eff6ff; cursor:pointer; text-align:left;">
+                                    <div style="font-weight:700; font-size:12px; color:#1e293b;">✍️ <?php esc_html_e( 'Enter Manually', 'gr-review-reviews-widget-for-google' ); ?></div>
+                                    <div style="font-size:10px; color:#64748b;"><?php esc_html_e( 'Type Reviews', 'gr-review-reviews-widget-for-google' ); ?></div>
                                 </button>
-                                <button type="button" class="gr-source-tab <?php echo empty($saved_place_id) ? 'active' : ''; ?>" id="tabSourcePreset" data-target="preset" style="flex:1; padding:10px; border:2px solid <?php echo empty($saved_place_id) ? '#2563eb' : '#e2e8f0'; ?>; border-radius:8px; background:<?php echo empty($saved_place_id) ? '#eff6ff' : '#fff'; ?>; cursor:pointer; text-align:left;">
-                                    <div style="font-weight:700; font-size:13px; color:#1e293b;">🎭 <?php esc_html_e( 'Demo Presets', 'gr-review-reviews-widget-for-google' ); ?></div>
-                                    <div style="font-size:11px; color:#64748b;"><?php esc_html_e( 'Instant Sample Reviews', 'gr-review-reviews-widget-for-google' ); ?></div>
+                                <button type="button" class="gr-source-tab" id="tabSourceCustom" data-target="custom" style="flex:1; padding:10px 8px; border:2px solid #e2e8f0; border-radius:8px; background:#fff; cursor:pointer; text-align:left;">
+                                    <div style="font-weight:700; font-size:12px; color:#1e293b;">📍 <?php esc_html_e( 'Place ID', 'gr-review-reviews-widget-for-google' ); ?></div>
+                                    <div style="font-size:10px; color:#64748b;"><?php esc_html_e( 'Google Maps ID', 'gr-review-reviews-widget-for-google' ); ?></div>
+                                </button>
+                                <button type="button" class="gr-source-tab" id="tabSourcePreset" data-target="preset" style="flex:1; padding:10px 8px; border:2px solid #e2e8f0; border-radius:8px; background:#fff; cursor:pointer; text-align:left;">
+                                    <div style="font-weight:700; font-size:12px; color:#1e293b;">🎭 <?php esc_html_e( 'Presets', 'gr-review-reviews-widget-for-google' ); ?></div>
+                                    <div style="font-size:10px; color:#64748b;"><?php esc_html_e( 'Sample Reviews', 'gr-review-reviews-widget-for-google' ); ?></div>
                                 </button>
                             </div>
 
-                            <!-- Custom Business Box -->
-                            <div id="grCustomBusinessBox" style="<?php echo empty($saved_place_id) ? 'display:none;' : ''; ?> background:#f8fafc; padding:14px; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:12px;">
+                            <!-- 1. Custom Place ID Box -->
+                            <div id="grCustomBusinessBox" style="display:none; background:#f8fafc; padding:14px; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:12px;">
                                 <label for="cfgCustomPlaceId" style="display:block; font-weight:600; font-size:13px; margin-bottom:6px; color:#0f172a;">
                                     <?php esc_html_e( 'Enter Your Google Place ID or Widget ID:', 'gr-review-reviews-widget-for-google' ); ?>
                                 </label>
@@ -242,8 +322,64 @@ class GRREVIEW_Admin {
                                 </p>
                             </div>
 
-                            <!-- Business Preset Selector Pills -->
-                            <div class="gr-presets-stack" id="grPresetPills" style="<?php echo !empty($saved_place_id) ? 'display:none;' : ''; ?>">
+                            <!-- 2. Manual Reviews Creator Box -->
+                            <div id="grManualReviewsBox" style="background:#f8fafc; padding:14px; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:12px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                                    <div>
+                                        <strong style="font-size:13px; color:#0f172a; display:block;">✍️ <?php esc_html_e( 'Manually Entered Reviews', 'gr-review-reviews-widget-for-google' ); ?></strong>
+                                        <span style="font-size:11px; color:#64748b;"><?php esc_html_e( 'Type and showcase your customer testimonials.', 'gr-review-reviews-widget-for-google' ); ?></span>
+                                    </div>
+                                    <button type="button" id="btnToggleAddReview" class="button button-primary" style="font-size:12px; font-weight:600;">
+                                        ➕ <?php esc_html_e( 'Add Review', 'gr-review-reviews-widget-for-google' ); ?>
+                                    </button>
+                                </div>
+
+                                <!-- Collapsible Add Form -->
+                                <div id="grAddReviewForm" style="display:none; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:14px; margin-bottom:12px; box-shadow:0 1px 3px rgba(0,0,0,0.06);">
+                                    <div style="font-weight:700; font-size:12px; color:#1e293b; margin-bottom:8px; text-transform:uppercase; letter-spacing:0.5px;">
+                                        <?php esc_html_e( 'New Customer Review Details', 'gr-review-reviews-widget-for-google' ); ?>
+                                    </div>
+                                    <div style="margin-bottom:8px;">
+                                        <label style="display:block; font-size:11px; font-weight:600; color:#475569; margin-bottom:4px;"><?php esc_html_e( 'Customer Name:', 'gr-review-reviews-widget-for-google' ); ?></label>
+                                        <input type="text" id="manualAuthor" class="widefat" placeholder="e.g. David Miller" style="padding:6px 10px; border-radius:6px; font-size:13px;">
+                                    </div>
+                                    <div style="display:flex; gap:8px; margin-bottom:8px;">
+                                        <div style="flex:1;">
+                                            <label style="display:block; font-size:11px; font-weight:600; color:#475569; margin-bottom:4px;"><?php esc_html_e( 'Rating:', 'gr-review-reviews-widget-for-google' ); ?></label>
+                                            <select id="manualRating" class="widefat" style="padding:6px 10px; border-radius:6px; font-size:13px;">
+                                                <option value="5" selected>⭐⭐⭐⭐⭐ (5 Stars)</option>
+                                                <option value="4">⭐⭐⭐⭐ (4 Stars)</option>
+                                                <option value="3">⭐⭐⭐ (3 Stars)</option>
+                                                <option value="2">⭐⭐ (2 Stars)</option>
+                                                <option value="1">⭐ (1 Star)</option>
+                                            </select>
+                                        </div>
+                                        <div style="flex:1;">
+                                            <label style="display:block; font-size:11px; font-weight:600; color:#475569; margin-bottom:4px;"><?php esc_html_e( 'Date:', 'gr-review-reviews-widget-for-google' ); ?></label>
+                                            <input type="text" id="manualDate" class="widefat" placeholder="e.g. 2 days ago" value="Recently" style="padding:6px 10px; border-radius:6px; font-size:13px;">
+                                        </div>
+                                    </div>
+                                    <div style="margin-bottom:8px;">
+                                        <label style="display:block; font-size:11px; font-weight:600; color:#475569; margin-bottom:4px;"><?php esc_html_e( 'Review Content:', 'gr-review-reviews-widget-for-google' ); ?></label>
+                                        <textarea id="manualText" class="widefat" rows="3" placeholder="<?php esc_attr_e( 'e.g. Absolutely fantastic service! Exceeded all our expectations.', 'gr-review-reviews-widget-for-google' ); ?>" style="padding:6px 10px; border-radius:6px; font-size:13px;"></textarea>
+                                    </div>
+                                    <div style="margin-bottom:10px;">
+                                        <label style="font-size:12px; color:#475569; cursor:pointer;">
+                                            <input type="checkbox" id="manualVerified" checked> <?php esc_html_e( 'Verified Google Customer Badge', 'gr-review-reviews-widget-for-google' ); ?>
+                                        </label>
+                                    </div>
+                                    <div style="display:flex; justify-content:flex-end; gap:8px;">
+                                        <button type="button" id="btnCancelManualReview" class="button"><?php esc_html_e( 'Cancel', 'gr-review-reviews-widget-for-google' ); ?></button>
+                                        <button type="button" id="btnSaveManualReview" class="button button-primary" style="font-weight:600;"><?php esc_html_e( '✓ Save Review', 'gr-review-reviews-widget-for-google' ); ?></button>
+                                    </div>
+                                </div>
+
+                                <!-- Current Reviews List -->
+                                <div id="grManualReviewsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+                            </div>
+
+                            <!-- 3. Business Preset Selector Pills -->
+                            <div class="gr-presets-stack" id="grPresetPills" style="display:none;">
                                 <button type="button" class="gr-preset-pill active" data-val="preset_dental">
                                     <span class="gr-preset-avatar">🦷</span>
                                     <div class="gr-preset-meta">

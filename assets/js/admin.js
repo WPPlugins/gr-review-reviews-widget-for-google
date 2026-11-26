@@ -1,6 +1,6 @@
 /**
  * Google Reviews Widget - WordPress Admin Controller
- * High-Converting Visual Interactive Studio Engine
+ * High-Converting Visual Interactive Studio Engine with Manual Reviews Builder
  */
 (function($) {
     'use strict';
@@ -16,24 +16,238 @@
         var $btnDesktop      = $('#btnViewDesktop');
         var $btnMobile       = $('#btnViewMobile');
 
-        // Custom Place ID / Source elements
+        // Source tabs & containers
+        var $tabSourceManual = $('#tabSourceManual');
         var $tabSourceCustom = $('#tabSourceCustom');
         var $tabSourcePreset = $('#tabSourcePreset');
+
+        var $manualBox       = $('#grManualReviewsBox');
         var $customBox       = $('#grCustomBusinessBox');
+        var $presetStack     = $('#grPresetPills');
+
+        // Manual Reviews controls
+        var $btnToggleAdd    = $('#btnToggleAddReview');
+        var $addReviewForm   = $('#grAddReviewForm');
+        var $btnSaveManual   = $('#btnSaveManualReview');
+        var $btnCancelManual = $('#btnCancelManualReview');
+        var $manualList      = $('#grManualReviewsList');
+
+        var $inAuthor        = $('#manualAuthor');
+        var $inRating        = $('#manualRating');
+        var $inDate          = $('#manualDate');
+        var $inText          = $('#manualText');
+        var $inVerified      = $('#manualVerified');
+
+        // Custom Place ID controls
         var $customInput     = $('#cfgCustomPlaceId');
         var $btnApplyPlaceId = $('#btnApplyPlaceId');
         var $placeIdNotice   = $('#grPlaceIdNotice');
-        var $presetStack     = $('#grPresetPills');
-
-        var isCustomSource   = $tabSourceCustom.hasClass('active');
 
         // Visual Pills
         var $layoutPills     = $('.gr-pill-layout');
         var $presetPills     = $('.gr-preset-pill');
         var $themePills      = $('.gr-theme-pill');
 
+        // State
+        var activeSource = (window.grreviewAdminData && window.grreviewAdminData.active_source) || 'manual';
+        var manualReviews = (window.grreviewAdminData && window.grreviewAdminData.manual_reviews) || [
+            {
+                author: 'Sarah Jenkins',
+                rating: 5,
+                date: '2 days ago',
+                verified: true,
+                text: 'Outstanding customer service and extraordinary quality! Completely exceeded our expectations. Best experience we have had.'
+            },
+            {
+                author: 'Michael Chang',
+                rating: 5,
+                date: '1 week ago',
+                verified: true,
+                text: 'Modern, punctual, and highly professional. Transparent communication and prompt turnaround. 5 stars without hesitation!'
+            }
+        ];
+
+        function calculateAvgRating(reviews) {
+            if (!reviews || reviews.length === 0) return 5.0;
+            var sum = 0;
+            for (var i = 0; i < reviews.length; i++) {
+                sum += parseFloat(reviews[i].rating || 5);
+            }
+            return (sum / reviews.length).toFixed(1);
+        }
+
+        function renderManualList() {
+            $manualList.empty();
+            if (!manualReviews || manualReviews.length === 0) {
+                $manualList.html('<div style="text-align:center; padding:15px; color:#64748b; font-size:12px; background:#fff; border:1px dashed #cbd5e1; border-radius:6px;">No manual reviews added yet. Click <strong>+ Add Review</strong> above to create your first customer testimonial!</div>');
+                return;
+            }
+
+            for (var i = 0; i < manualReviews.length; i++) {
+                (function(idx) {
+                    var r = manualReviews[idx];
+                    var stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+                    var $card = $('<div>', {
+                        style: 'background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:10px 12px; display:flex; justify-content:space-between; align-items:flex-start; gap:10px;'
+                    });
+
+                    var $left = $('<div>', { style: 'flex:1;' });
+                    $left.append('<div style="font-weight:700; font-size:13px; color:#1e293b;">' + $('<div>').text(r.author).html() + ' <span style="color:#f59e0b; font-size:12px; margin-left:4px;">' + stars + '</span> <span style="font-size:11px; color:#94a3b8; font-weight:normal;">&bull; ' + $('<div>').text(r.date || 'Recently').html() + '</span></div>');
+                    $left.append('<div style="font-size:12px; color:#475569; margin-top:3px; line-height:1.4;">' + $('<div>').text(r.text).html() + '</div>');
+
+                    var $delBtn = $('<button>', {
+                        type: 'button',
+                        title: 'Delete review',
+                        style: 'background:#fee2e2; border:1px solid #fecaca; color:#b91c1c; border-radius:4px; cursor:pointer; padding:3px 7px; font-size:11px;',
+                        html: '🗑️'
+                    });
+
+                    $delBtn.on('click', function(e) {
+                        e.preventDefault();
+                        if (confirm('Delete this review?')) {
+                            manualReviews.splice(idx, 1);
+                            saveManualReviewsToServer();
+                            renderManualList();
+                            updateShortcode();
+                        }
+                    });
+
+                    $card.append($left);
+                    $card.append($delBtn);
+                    $manualList.append($card);
+                })(i);
+            }
+        }
+
+        function saveManualReviewsToServer() {
+            if (!window.grreviewAdminData || !window.grreviewAdminData.ajax_url) return;
+            $.post(grreviewAdminData.ajax_url, {
+                action: 'grreview_save_manual_reviews',
+                nonce: grreviewAdminData.nonce,
+                reviews: JSON.stringify(manualReviews),
+                source: activeSource
+            });
+        }
+
+        function setSource(src) {
+            activeSource = src;
+            $tabSourceManual.removeClass('active').css({ 'border-color': '#e2e8f0', 'background': '#fff' });
+            $tabSourceCustom.removeClass('active').css({ 'border-color': '#e2e8f0', 'background': '#fff' });
+            $tabSourcePreset.removeClass('active').css({ 'border-color': '#e2e8f0', 'background': '#fff' });
+
+            $manualBox.hide();
+            $customBox.hide();
+            $presetStack.hide();
+
+            if (src === 'manual') {
+                $tabSourceManual.addClass('active').css({ 'border-color': '#2563eb', 'background': '#eff6ff' });
+                $manualBox.show();
+            } else if (src === 'custom') {
+                $tabSourceCustom.addClass('active').css({ 'border-color': '#2563eb', 'background': '#eff6ff' });
+                $customBox.show();
+            } else {
+                $tabSourcePreset.addClass('active').css({ 'border-color': '#2563eb', 'background': '#eff6ff' });
+                $presetStack.show();
+            }
+
+            saveManualReviewsToServer();
+            updateShortcode();
+        }
+
+        $tabSourceManual.on('click', function(e) { e.preventDefault(); setSource('manual'); });
+        $tabSourceCustom.on('click', function(e) { e.preventDefault(); setSource('custom'); });
+        $tabSourcePreset.on('click', function(e) { e.preventDefault(); setSource('preset'); });
+
+        // Add Review Form toggle
+        $btnToggleAdd.on('click', function(e) {
+            e.preventDefault();
+            $addReviewForm.slideToggle(200);
+            $inAuthor.focus();
+        });
+
+        $btnCancelManualReview.on('click', function(e) {
+            e.preventDefault();
+            $addReviewForm.slideUp(200);
+        });
+
+        $btnSaveManualReview.on('click', function(e) {
+            e.preventDefault();
+            var author = $inAuthor.val().trim();
+            var text   = $inText.val().trim();
+            var rating = parseInt($inRating.val(), 10) || 5;
+            var date   = $inDate.val().trim() || 'Recently';
+            var ver    = $inVerified.is(':checked');
+
+            if (!author) {
+                alert('Please enter a reviewer name.');
+                $inAuthor.focus();
+                return;
+            }
+            if (!text) {
+                alert('Please enter review content.');
+                $inText.focus();
+                return;
+            }
+
+            manualReviews.unshift({
+                author: author,
+                rating: rating,
+                date: date,
+                verified: ver,
+                text: text
+            });
+
+            $inAuthor.val('');
+            $inText.val('');
+            $addReviewForm.slideUp(200);
+
+            saveManualReviewsToServer();
+            renderManualList();
+            updateShortcode();
+        });
+
+        // Save Place ID via AJAX
+        function savePlaceId(val) {
+            if (!val) return;
+            $placeIdNotice.text('Saving...').css('color', '#64748b').show();
+
+            $.post(grreviewAdminData.ajax_url, {
+                action: 'grreview_save_place_id',
+                nonce: grreviewAdminData.nonce,
+                place_id: val
+            }, function(resp) {
+                if (resp && resp.success) {
+                    $placeIdNotice.text('✓ Saved & Applied!').css('color', '#16a34a').show();
+                    setTimeout(function() {
+                        $placeIdNotice.fadeOut();
+                    }, 3000);
+                } else {
+                    $placeIdNotice.text('Notice: Place ID applied to shortcode.').css('color', '#0284c7').show();
+                }
+            }).fail(function() {
+                $placeIdNotice.text('✓ Place ID applied to shortcode.').css('color', '#16a34a').show();
+            });
+        }
+
+        $btnApplyPlaceId.on('click', function(e) {
+            e.preventDefault();
+            var val = $customInput.val().trim();
+            savePlaceId(val);
+            updateShortcode();
+        });
+
+        $customInput.on('keydown', function(e) {
+            if (e.which === 13) {
+                e.preventDefault();
+                $btnApplyPlaceId.trigger('click');
+            }
+        });
+
         function getActiveWidgetId() {
-            if (isCustomSource) {
+            if (activeSource === 'manual') {
+                return 'manual';
+            }
+            if (activeSource === 'custom') {
                 var customVal = $customInput.val().trim();
                 return customVal ? customVal : 'preset_dental';
             }
@@ -74,12 +288,29 @@
             $stage.append($widget);
 
             function doRender() {
-                if (window.GRReviewWidget && typeof window.GRReviewWidget.getPreset === 'function') {
+                if (!window.GRReviewWidget || typeof window.GRReviewWidget.render !== 'function') {
+                    setTimeout(doRender, 50);
+                    return;
+                }
+
+                if (activeSource === 'manual') {
+                    var manualConfig = {
+                        business_name: (window.grreviewAdminData && window.grreviewAdminData.site_name) || 'Verified Customer Reviews',
+                        rating: parseFloat(calculateAvgRating(manualReviews)),
+                        total_reviews: manualReviews.length,
+                        google_url: 'https://maps.google.com',
+                        layout: layout,
+                        theme: theme,
+                        min_rating: minR,
+                        reviews: manualReviews,
+                        toggles: { show_header: true, show_google_logo: true, show_write_review: true, show_stars: true, show_avatars: true, show_verified: true, show_date: true, truncate_text: true }
+                    };
+                    window.GRReviewWidget.render($widget[0], manualConfig);
+                } else if (activeSource === 'custom') {
                     var conf;
-                    if (window.GRReviewWidget.getPreset(activeId)) {
+                    if (window.GRReviewWidget.getPreset && window.GRReviewWidget.getPreset(activeId)) {
                         conf = window.GRReviewWidget.getPreset(activeId);
                     } else {
-                        // Fallback to dental base config with customized business name if place ID
                         conf = JSON.parse(JSON.stringify(window.GRReviewWidget.getPreset('preset_dental')));
                         conf.business_name = activeId.indexOf('ChIJ') === 0 ? 'Your Google Business' : activeId;
                     }
@@ -87,78 +318,20 @@
                     conf.theme = theme;
                     conf.min_rating = minR;
                     window.GRReviewWidget.render($widget[0], conf);
-                } else if (window.GRReviewWidget && typeof window.GRReviewWidget.render === 'function') {
-                    window.GRReviewWidget.render($widget[0], {
-                        layout: layout,
-                        theme: theme,
-                        min_rating: minR
-                    });
                 } else {
-                    setTimeout(doRender, 50);
+                    var presetConf = window.GRReviewWidget.getPreset ? window.GRReviewWidget.getPreset(activeId) : null;
+                    if (presetConf) {
+                        presetConf.layout = layout;
+                        presetConf.theme = theme;
+                        presetConf.min_rating = minR;
+                        window.GRReviewWidget.render($widget[0], presetConf);
+                    }
                 }
             }
             doRender();
         }
 
-        // Source Tab Switching
-        $tabSourceCustom.on('click', function(e) {
-            e.preventDefault();
-            isCustomSource = true;
-            $tabSourceCustom.addClass('active').css({ 'border-color': '#2563eb', 'background': '#eff6ff' });
-            $tabSourcePreset.removeClass('active').css({ 'border-color': '#e2e8f0', 'background': '#fff' });
-            $customBox.show();
-            $presetStack.hide();
-            updateShortcode();
-        });
-
-        $tabSourcePreset.on('click', function(e) {
-            e.preventDefault();
-            isCustomSource = false;
-            $tabSourcePreset.addClass('active').css({ 'border-color': '#2563eb', 'background': '#eff6ff' });
-            $tabSourceCustom.removeClass('active').css({ 'border-color': '#e2e8f0', 'background': '#fff' });
-            $customBox.hide();
-            $presetStack.show();
-            updateShortcode();
-        });
-
-        // Save Place ID via AJAX
-        function savePlaceId(val) {
-            if (!val) return;
-            $placeIdNotice.text('Saving...').css('color', '#64748b').show();
-
-            $.post(grreviewAdminData.ajax_url, {
-                action: 'grreview_save_place_id',
-                nonce: grreviewAdminData.nonce,
-                place_id: val
-            }, function(resp) {
-                if (resp && resp.success) {
-                    $placeIdNotice.text('✓ Saved & Connected!').css('color', '#16a34a').show();
-                    setTimeout(function() {
-                        $placeIdNotice.fadeOut();
-                    }, 3000);
-                } else {
-                    $placeIdNotice.text('Notice: Place ID applied to shortcode.').css('color', '#0284c7').show();
-                }
-            }).fail(function() {
-                $placeIdNotice.text('✓ Place ID applied to shortcode.').css('color', '#16a34a').show();
-            });
-        }
-
-        $btnApplyPlaceId.on('click', function(e) {
-            e.preventDefault();
-            var val = $customInput.val().trim();
-            savePlaceId(val);
-            updateShortcode();
-        });
-
-        $customInput.on('keydown', function(e) {
-            if (e.which === 13) {
-                e.preventDefault();
-                $btnApplyPlaceId.trigger('click');
-            }
-        });
-
-        // 1. Layout Visual Pill Clicks
+        // Layout Pills
         $layoutPills.on('click', function(e) {
             e.preventDefault();
             var val = $(this).data('val');
@@ -167,7 +340,7 @@
             $layoutSelect.val(val).trigger('change');
         });
 
-        // 2. Business Preset Visual Pill Clicks
+        // Preset Pills
         $presetPills.on('click', function(e) {
             e.preventDefault();
             var val = $(this).data('val');
@@ -176,7 +349,7 @@
             $presetSelect.val(val).trigger('change');
         });
 
-        // 3. Theme Visual Pill Clicks
+        // Theme Pills
         $themePills.on('click', function(e) {
             e.preventDefault();
             var val = $(this).data('val');
@@ -185,7 +358,6 @@
             $themeSelect.val(val).trigger('change');
         });
 
-        // 4. Form Select Changes
         $layoutSelect.on('change', function() {
             var val = $(this).val();
             $layoutPills.removeClass('active').filter('[data-val="' + val + '"]').addClass('active');
@@ -206,7 +378,7 @@
 
         $ratingSelect.on('change', updateShortcode);
 
-        // 5. Desktop / Mobile Viewport Switcher
+        // Desktop / Mobile
         $btnDesktop.on('click', function(e) {
             e.preventDefault();
             $btnMobile.removeClass('active');
@@ -223,7 +395,7 @@
             reloadPreview();
         });
 
-        // 6. Copy Shortcode with Fluid Animation
+        // Copy Shortcode
         $copyBtn.on('click', function() {
             $shortcodeBox.select();
             var label = $copyBtn.find('.gr-copy-label');
@@ -249,8 +421,9 @@
             }
         });
 
-        // Initial preview load
-        updateShortcode();
+        // Initialize view
+        renderManualList();
+        setSource(activeSource);
     });
 
 })(jQuery);

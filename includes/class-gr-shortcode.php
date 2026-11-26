@@ -53,8 +53,29 @@ class GRREVIEW_Shortcode {
         wp_enqueue_style( 'grreview-widget-style' );
         wp_enqueue_script( 'grreview-widget-script' );
 
+        $extra_data = '';
+        if ( 'manual' === $widget_id ) {
+            $manual_reviews = get_option( 'grreview_manual_reviews', array() );
+            if ( ! empty( $manual_reviews ) ) {
+                $total = count( $manual_reviews );
+                $ratings = array_column( $manual_reviews, 'rating' );
+                $avg = $total > 0 ? round( array_sum( $ratings ) / $total, 1 ) : 5.0;
+                $config = array(
+                    'business_name' => get_bloginfo( 'name' ) ? get_bloginfo( 'name' ) : 'Verified Customer Reviews',
+                    'rating'        => $avg,
+                    'total_reviews' => $total,
+                    'google_url'    => 'https://maps.google.com',
+                    'layout'        => $layout,
+                    'theme'         => $theme,
+                    'min_rating'    => $min_rating,
+                    'reviews'       => $manual_reviews,
+                );
+                $extra_data = ' data-config="' . esc_attr( wp_json_encode( $config ) ) . '"';
+            }
+        }
+
         $output  = '<div class="gr-reviews-wp-wrapper ' . esc_attr( $extra_class ) . '">';
-        $output .= '<div id="gr-review-widget" data-widget-id="' . esc_attr( $widget_id ) . '" data-layout="' . esc_attr( $layout ) . '" data-theme="' . esc_attr( $theme ) . '" data-min-rating="' . esc_attr( $min_rating ) . '"></div>';
+        $output .= '<div id="gr-review-widget" data-widget-id="' . esc_attr( $widget_id ) . '"' . $extra_data . ' data-layout="' . esc_attr( $layout ) . '" data-theme="' . esc_attr( $theme ) . '" data-min-rating="' . esc_attr( $min_rating ) . '"></div>';
         $output .= '</div>';
 
         return $output;
