@@ -17,6 +17,71 @@ class GRREVIEW_Admin {
         add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_admin_assets' ) );
         add_action( 'wp_ajax_grreview_save_place_id', array( __CLASS__, 'ajax_save_place_id' ) );
         add_action( 'wp_ajax_grreview_save_manual_reviews', array( __CLASS__, 'ajax_save_manual_reviews' ) );
+        add_action( 'wp_ajax_grreview_connect_google', array( __CLASS__, 'ajax_connect_google' ) );
+    }
+
+    /**
+     * AJAX handler to search and sync live Google reviews
+     */
+    public static function ajax_connect_google() {
+        check_ajax_referer( 'grreview_admin_nonce', 'nonce' );
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_send_json_error( array( 'message' => 'Permission denied' ) );
+        }
+
+        $query = sanitize_text_field( wp_unslash( $_POST['query'] ?? '' ) );
+        if ( empty( $query ) ) {
+            wp_send_json_error( array( 'message' => 'Please enter a business name, Place ID, or Google Maps URL.' ) );
+        }
+
+        // Call BestHelpTool fetch_business engine
+        $api_url = 'https://besthelptool.com/api.php?action=fetch_business&name=' . rawurlencode( $query );
+        $response = wp_remote_get( $api_url, array(
+            'timeout'    => 20,
+            'user-agent' => 'WordPress/GRReview-Plugin; ' . home_url(),
+        ) );
+
+        if ( is_wp_error( $response ) ) {
+            // Fallback domain
+            $api_url_fallback = 'https://besthelptool.site/grreview/api.php?action=fetch_business&name=' . rawurlencode( $query );
+            $response = wp_remote_get( $api_url_fallback, array(
+                'timeout'    => 20,
+                'user-agent' => 'WordPress/GRReview-Plugin; ' . home_url(),
+            ) );
+        }
+
+        if ( is_wp_error( $response ) ) {
+            wp_send_json_error( array( 'message' => 'Connection error: ' . $response->get_error_message() ) );
+        }
+
+        $status_code = wp_remote_retrieve_response_code( $response );
+        $body        = wp_remote_retrieve_body( $response );
+        $data        = json_decode( $body, true );
+
+        if ( 200 !== $status_code || empty( $data ) || 'success' !== ( $data['status'] ?? '' ) || empty( $data['data'] ) ) {
+            $msg = ! empty( $data['message'] ) ? $data['message'] : 'Unable to find Google reviews for "' . esc_html( $query ) . '". Please check the spelling or enter a specific city.';
+            wp_send_json_error( array( 'message' => $msg ) );
+        }
+
+        $biz_data = $data['data'];
+
+        // Save in WordPress options
+        update_option( 'grreview_connected_business_data', $biz_data );
+        update_option( 'grreview_connected_place_id', $biz_data['id'] );
+        update_option( 'grreview_connected_business_name', $biz_data['business_name'] );
+        update_option( 'grreview_active_source', 'custom' );
+
+        $count = count( $biz_data['reviews'] ?? array() );
+        $rating = $biz_data['rating'] ?? 5.0;
+
+        wp_send_json_success( array(
+            'data'    => $biz_data,
+            'id'      => $biz_data['id'],
+            'name'    => $biz_data['business_name'],
+            'rating'  => $rating,
+            'count'   => $count,
+            'message' => 'Synced ' . $count . ' live Google reviews for ' . $biz_data['business_name'] . ' (' . $rating . '★ verified)!',
+        ) );
     }
 
     /**
@@ -144,12 +209,14 @@ class GRREVIEW_Admin {
         $active_source  = get_option( 'grreview_active_source', 'preset' );
 
         wp_localize_script( 'grreview-admin-js', 'grreviewAdminData', array(
-            'ajax_url'       => admin_url( 'admin-ajax.php' ),
-            'nonce'          => wp_create_nonce( 'grreview_admin_nonce' ),
-            'saved_place_id' => get_option( 'grreview_connected_place_id', '' ),
-            'manual_reviews' => $manual_reviews,
-            'active_source'  => $active_source,
-            'site_name'      => get_bloginfo( 'name' ) ? get_bloginfo( 'name' ) : 'Verified Customer Reviews',
+            'ajax_url'                => admin_url( 'admin-ajax.php' ),
+            'nonce'                   => wp_create_nonce( 'grreview_admin_nonce' ),
+            'saved_place_id'          => get_option( 'grreview_connected_place_id', '' ),
+            'manual_reviews'          => $manual_reviews,
+            'active_source'           => $active_source,
+            'site_name'               => get_bloginfo( 'name' ) ? get_bloginfo( 'name' ) : 'Verified Customer Reviews',
+            'connected_business_data' => get_option( 'grreview_connected_business_data', null ),
+            'connected_business_name' => get_option( 'grreview_connected_business_name', '' ),
         ) );
     }
 
@@ -305,20 +372,20 @@ class GRREVIEW_Admin {
                                 </button>
                             </div>
 
-                            <!-- 1. Custom Place ID Box -->
+                            <!-- 1. Custom Place ID / Google Sync Box -->
                             <div id="grCustomBusinessBox" style="display:none; background:#f8fafc; padding:14px; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:12px;">
                                 <label for="cfgCustomPlaceId" style="display:block; font-weight:600; font-size:13px; margin-bottom:6px; color:#0f172a;">
-                                    <?php esc_html_e( 'Enter Your Google Place ID or Widget ID:', 'gr-review-reviews-widget-for-google' ); ?>
+                                    <?php esc_html_e( 'Connect Google Business (Name, Place ID, or Maps Link):', 'gr-review-reviews-widget-for-google' ); ?>
                                 </label>
                                 <div style="display:flex; gap:8px;">
-                                    <input type="text" id="cfgCustomPlaceId" class="widefat" placeholder="<?php esc_attr_e( 'e.g. ChIJD7fiBh9u5kcRYJSMaMO_thu or your business name', 'gr-review-reviews-widget-for-google' ); ?>" value="<?php echo esc_attr( $saved_place_id ); ?>" style="padding:8px 12px; border-radius:6px; border:1px solid #cbd5e1; font-size:13px;">
-                                    <button type="button" id="btnApplyPlaceId" class="button button-primary" style="white-space:nowrap; padding:0 14px; font-weight:600;">
-                                        <?php esc_html_e( 'Apply ⚡', 'gr-review-reviews-widget-for-google' ); ?>
+                                    <input type="text" id="cfgCustomPlaceId" class="widefat" placeholder="<?php esc_attr_e( 'e.g. Charming Smiles, dombivli or Google Place ID', 'gr-review-reviews-widget-for-google' ); ?>" value="<?php echo esc_attr( get_option( 'grreview_connected_business_name', $saved_place_id ) ); ?>" style="padding:8px 12px; border-radius:6px; border:1px solid #cbd5e1; font-size:13px;">
+                                    <button type="button" id="btnApplyPlaceId" class="button button-primary" style="white-space:nowrap; padding:0 16px; font-weight:600;">
+                                        <?php esc_html_e( 'Fetch & Sync ⚡', 'gr-review-reviews-widget-for-google' ); ?>
                                     </button>
                                 </div>
-                                <span id="grPlaceIdNotice" style="display:none; margin-top:6px; font-size:12px; color:#16a34a; font-weight:600;"></span>
+                                <div id="grPlaceIdNotice" style="display:none; margin-top:8px; font-size:12px; font-weight:600; padding:8px 12px; border-radius:6px;"></div>
                                 <p style="margin:8px 0 0; font-size:11px; color:#64748b; line-height:1.4;">
-                                    💡 <?php esc_html_e( 'Find your Place ID by searching your business on Google Maps, or enter any widget ID created in the Cloud Studio.', 'gr-review-reviews-widget-for-google' ); ?>
+                                    💡 <?php esc_html_e( 'Type your business name & city (e.g. "Charming Smiles, dombivli") or paste your Google Place ID. We automatically sync your real 5-star Google ratings & verified reviews!', 'gr-review-reviews-widget-for-google' ); ?>
                                 </p>
                             </div>
 

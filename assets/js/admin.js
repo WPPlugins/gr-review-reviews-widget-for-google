@@ -206,34 +206,46 @@
             updateShortcode();
         });
 
-        // Save Place ID via AJAX
-        function savePlaceId(val) {
-            if (!val) return;
-            $placeIdNotice.text('Saving...').css('color', '#64748b').show();
+        // Connect & Sync Google Business Reviews via AJAX
+        function connectGoogleBusiness(query) {
+            if (!query) {
+                alert('Please enter a business name, Place ID, or Google Maps URL.');
+                $customInput.focus();
+                return;
+            }
+
+            var $btn = $btnApplyPlaceId;
+            var originalBtnText = $btn.text();
+            $btn.prop('disabled', true).text('⏳ Syncing from Google...');
+            $placeIdNotice.html('<span>🔍 Searching Google Maps and fetching live reviews...</span>').css({ 'background': '#f1f5f9', 'color': '#0284c7', 'border': '1px solid #cbd5e1' }).show();
 
             $.post(grreviewAdminData.ajax_url, {
-                action: 'grreview_save_place_id',
+                action: 'grreview_connect_google',
                 nonce: grreviewAdminData.nonce,
-                place_id: val
+                query: query
             }, function(resp) {
-                if (resp && resp.success) {
-                    $placeIdNotice.text('✓ Saved & Applied!').css('color', '#16a34a').show();
-                    setTimeout(function() {
-                        $placeIdNotice.fadeOut();
-                    }, 3000);
+                $btn.prop('disabled', false).text(originalBtnText);
+                if (resp && resp.success && resp.data && resp.data.data) {
+                    var biz = resp.data.data;
+                    window.grreviewAdminData.connected_business_data = biz;
+                    $placeIdNotice.html('<strong>✅ ' + resp.data.message + '</strong>').css({ 'background': '#ecfdf5', 'color': '#065f46', 'border': '1px solid #a7f3d0' }).show();
+
+                    activeSource = 'custom';
+                    updateShortcode();
                 } else {
-                    $placeIdNotice.text('Notice: Place ID applied to shortcode.').css('color', '#0284c7').show();
+                    var err = (resp && resp.data && resp.data.message) ? resp.data.message : 'Could not fetch Google reviews. Please verify the business name.';
+                    $placeIdNotice.html('<strong>⚠️ ' + err + '</strong>').css({ 'background': '#fef2f2', 'color': '#991b1b', 'border': '1px solid #fecaca' }).show();
                 }
             }).fail(function() {
-                $placeIdNotice.text('✓ Place ID applied to shortcode.').css('color', '#16a34a').show();
+                $btn.prop('disabled', false).text(originalBtnText);
+                $placeIdNotice.html('<strong>⚠️ Network error while connecting to Google. Please try again.</strong>').css({ 'background': '#fef2f2', 'color': '#991b1b', 'border': '1px solid #fecaca' }).show();
             });
         }
 
         $btnApplyPlaceId.on('click', function(e) {
             e.preventDefault();
             var val = $customInput.val().trim();
-            savePlaceId(val);
-            updateShortcode();
+            connectGoogleBusiness(val);
         });
 
         $customInput.on('keydown', function(e) {
@@ -248,6 +260,9 @@
                 return 'manual';
             }
             if (activeSource === 'custom') {
+                if (window.grreviewAdminData && window.grreviewAdminData.connected_business_data && window.grreviewAdminData.connected_business_data.id) {
+                    return window.grreviewAdminData.connected_business_data.id;
+                }
                 var customVal = $customInput.val().trim();
                 return customVal ? customVal : 'preset_dental';
             }
@@ -308,7 +323,9 @@
                     window.GRReviewWidget.render($widget[0], manualConfig);
                 } else if (activeSource === 'custom') {
                     var conf;
-                    if (window.GRReviewWidget.getPreset && window.GRReviewWidget.getPreset(activeId)) {
+                    if (window.grreviewAdminData && window.grreviewAdminData.connected_business_data) {
+                        conf = JSON.parse(JSON.stringify(window.grreviewAdminData.connected_business_data));
+                    } else if (window.GRReviewWidget.getPreset && window.GRReviewWidget.getPreset(activeId)) {
                         conf = window.GRReviewWidget.getPreset(activeId);
                     } else {
                         conf = JSON.parse(JSON.stringify(window.GRReviewWidget.getPreset('preset_dental')));

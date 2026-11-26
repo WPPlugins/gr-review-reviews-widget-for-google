@@ -4,7 +4,7 @@ Donate link: https://besthelptool.com/
 Tags: google-reviews, reviews-widget, google-business-reviews, testimonials, customer-reviews
 Requires at least: 5.6
 Tested up to: 7.1.5
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -196,6 +196,11 @@ Yes! Use the built-in rating filter to display only 4-star and 5-star reviews, o
 
 == Changelog ==
 
+= 1.0.6 =
+* Feature: Automated Google Business reviews search and sync engine.
+* Type any business name, location, or Place ID to fetch real live Google reviews, ratings, and customer avatars.
+* Instant live preview synchronization and persistent in-database review caching.
+
 = 1.0.5 =
 * Feature: Added in-dashboard "Manually Enter Reviews" builder.
 * Users can now create, manage, and display custom customer reviews and star ratings.
@@ -232,6 +237,9 @@ Yes! Use the built-in rating filter to display only 4-star and 5-star reviews, o
 * Shortcode `[grreview_google_reviews]` with customizable layout attributes.
 
 == Upgrade Notice ==
+
+= 1.0.6 =
+* Adds real-time Google Business review sync by business name or Place ID.
 
 = 1.0.5 =
 * Adds full in-admin manual review entry builder to create and display custom reviews.

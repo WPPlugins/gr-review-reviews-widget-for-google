@@ -72,6 +72,14 @@ class GRREVIEW_Shortcode {
                 );
                 $extra_data = ' data-config="' . esc_attr( wp_json_encode( $config ) ) . '"';
             }
+        } else {
+            $connected_biz = get_option( 'grreview_connected_business_data', null );
+            if ( ! empty( $connected_biz ) && ( empty( $widget_id ) || 'preset_dental' === $widget_id || $widget_id === ( $connected_biz['id'] ?? '' ) || false !== stripos( $widget_id, $connected_biz['business_name'] ?? '' ) ) ) {
+                $connected_biz['layout']     = $layout;
+                $connected_biz['theme']      = $theme;
+                $connected_biz['min_rating'] = $min_rating;
+                $extra_data = ' data-config="' . esc_attr( wp_json_encode( $connected_biz ) ) . '"';
+            }
         }
 
         $output  = '<div class="gr-reviews-wp-wrapper ' . esc_attr( $extra_class ) . '">';
