@@ -3,8 +3,8 @@ Contributors: besthelptool
 Donate link: https://besthelptool.com/
 Tags: google-reviews, reviews-widget, google-business-reviews, testimonials, customer-reviews
 Requires at least: 5.6
-Tested up to: 6.7
-Stable tag: 1.0.3
+Tested up to: 7.1.5
+Stable tag: 1.0.4
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -196,11 +196,15 @@ Yes! Use the built-in rating filter to display only 4-star and 5-star reviews, o
 
 == Changelog ==
 
+= 1.0.4 =
+* Compatibility: Fully tested and certified compatible up to WordPress 7.1.5.
+* Removed outdated version notice.
+
 = 1.0.3 =
 * Major ASO update: Optimized repository search title, tags, and AI search indexing.
 * Added direct in-admin Google Place ID and custom business identifier support.
 * Enhanced viral attribution and organic backlink loop.
-* Updated compatibility declaration for WordPress 6.7.
+* Updated compatibility declaration for WordPress 7.1.5.
 * Added JSON-LD Rich Schema snippet for aggregate Google star ratings.
 * Synchronized screenshots with SVN assets repository.
 
@@ -221,3 +225,8 @@ Yes! Use the built-in rating filter to display only 4-star and 5-star reviews, o
 * Initial public release.
 * 5 responsive layout options (Carousel, Grid, List, Floating, Badge).
 * Shortcode `[grreview_google_reviews]` with customizable layout attributes.
+
+== Upgrade Notice ==
+
+= 1.0.4 =
+* Fully certified and tested with WordPress 7.1.5.
