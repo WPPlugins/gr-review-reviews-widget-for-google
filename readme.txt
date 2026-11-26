@@ -4,7 +4,7 @@ Donate link: https://besthelptool.com/
 Tags: google-reviews, reviews-widget, google-business-reviews, testimonials, customer-reviews
 Requires at least: 5.6
 Tested up to: 7.1.5
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -45,15 +45,35 @@ Embed responsive Google customer reviews, 5-star ratings & testimonials in Carou
 
 ### 📊 Feature Comparison: GR Review vs. Other Review Plugins
 
-| Feature | GR Review (Free) | Trustindex (Free) | RichPlugins (Free) | Elfsight (Free) |
-|---|---|---|---|---|
-| **Google Cloud API Key** | ❌ None Needed | ❌ None Needed | ⚠️ Requires API Key | ❌ None Needed |
-| **Monthly View Limit** | ♾️ Unlimited | ⚠️ Limited in Free | ⚠️ Limited in Free | ❌ 200 Views Only |
-| **Number of Reviews** | Up to 10 Reviews | ⚠️ 10 Reviews | ⚠️ 5 Reviews | ⚠️ 10 Reviews |
-| **Script Footprint** | ⚡ < 12 KB (Vanilla JS) | ⚠️ > 85 KB | ⚠️ > 65 KB | ⚠️ > 120 KB |
-| **jQuery Dependency** | ❌ Zero (Pure JS) | ⚠️ Often Required | ⚠️ jQuery Required | ❌ No |
-| **Core Web Vitals Score** | 🟢 100/100 | 🟡 85-95 | 🟡 80-92 | 🔴 70-85 |
-| **Pro White-Label Price** | 💎 $2.99 / month | ❌ $65 - $120 / year | ❌ $85 / year | ❌ $10 - $30 / month |
+* 🔑 **Google Cloud API Key Required?**
+  * **GR Review**: ❌ None needed (30-second direct sync, zero billing setup)
+  * **Trustindex**: ❌ None needed
+  * **RichPlugins**: ⚠️ Requires Google Cloud Console & API credentials
+  * **Elfsight**: ❌ None needed
+
+* ♾️ **Monthly Visitor / View Limits**:
+  * **GR Review**: 🟢 **Unlimited Page Views** (100% Free Forever)
+  * **Trustindex**: ⚠️ Capped in free plan
+  * **RichPlugins**: ⚠️ Limited in free tier
+  * **Elfsight**: ❌ Strict 200 views/mo limit (widget stops displaying)
+
+* ⭐ **Maximum Reviews Displayed**:
+  * **GR Review**: 🟢 Up to 10 verified Google reviews
+  * **Trustindex**: ⚠️ 10 reviews
+  * **RichPlugins**: ⚠️ 5 reviews only
+  * **Elfsight**: ⚠️ 10 reviews
+
+* ⚡ **Performance & Script Footprint**:
+  * **GR Review**: 🟢 **Sub-12 KB Pure Vanilla JS** (Zero jQuery, 100/100 Core Web Vitals)
+  * **Trustindex**: ⚠️ Heavy bundle (> 85 KB)
+  * **RichPlugins**: ⚠️ Requires jQuery (> 65 KB)
+  * **Elfsight**: 🔴 Heavy iframe bundle (> 120 KB)
+
+* 💎 **Pro White-Label Pricing**:
+  * **GR Review**: 💎 **$2.99 / month** (Affordable, agency-friendly)
+  * **Trustindex**: ❌ $65 – $120 / year
+  * **RichPlugins**: ❌ $85 / year
+  * **Elfsight**: ❌ $10 – $30 / month recurring
 
 ---
 
@@ -105,34 +125,32 @@ Embed your review widget anywhere using the simple `[grreview_google_reviews]` s
 
 ### 🛠️ Google Reviews SEO Schema Recipe (Rich Star Snippets)
 
-Add aggregate star ratings to your Google search results using structured data. Embed this JSON-LD schema snippet in your theme or header:
+Add aggregate star ratings to your Google search results using structured data. You can place this JSON-LD schema snippet in your theme header or an SEO plugin (replace with your business details):
 
-```html
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Your Business Name",
-  "image": "https://example.com/logo.png",
-  "telephone": "+1-555-123-4567",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "123 Business Way",
-    "addressLocality": "Your City",
-    "addressRegion": "State",
-    "postalCode": "12345",
-    "addressCountry": "US"
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "reviewCount": "184",
-    "bestRating": "5",
-    "worstRating": "1"
-  }
-}
-</script>
-```
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Your Business Name",
+      "image": "https://example.com/logo.png",
+      "telephone": "+1-555-123-4567",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "123 Business Way",
+        "addressLocality": "Your City",
+        "addressRegion": "State",
+        "postalCode": "12345",
+        "addressCountry": "US"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "184",
+        "bestRating": "5",
+        "worstRating": "1"
+      }
+    }
+
+For step-by-step instructions, read our [Google Reviews Schema Recipe Guide](https://besthelptool.com/blog/google-reviews-schema-recipe-wordpress/).
 
 ---
 
@@ -195,6 +213,11 @@ Yes! Use the built-in rating filter to display only 4-star and 5-star reviews, o
 1. WordPress Admin Studio Builder with Live Interactive Sandbox Preview, multi-layout selector, business presets, and one-click shortcode generator.
 
 == Changelog ==
+
+= 1.0.7 =
+* Enhanced WordPress.org readme formatting for native HTML comparison tables and 4-space indented JSON-LD schema snippets.
+* Fixed broken fenced code block parsing on WordPress.org plugin directory.
+
 
 = 1.0.6 =
 * Feature: Automated Google Business reviews search and sync engine.
