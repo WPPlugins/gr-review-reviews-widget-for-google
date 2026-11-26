@@ -1,7 +1,7 @@
 /**
  * GR Review Widget v2.0 - Standalone Embed Script
  * Free Google Reviews Widget Generator
- * https://besthelptool.site/grreview
+ * https://besthelptool.com/grreview
  */
 (function() {
     'use strict';
@@ -20,7 +20,7 @@
         return null;
     })();
 
-    var scriptBaseUrl = 'https://besthelptool.site/grreview';
+    var scriptBaseUrl = 'https://besthelptool.com/grreview';
     if (currentScript && currentScript.src) {
         var urlParts = currentScript.src.split('/');
         urlParts.pop(); // remove widget.js

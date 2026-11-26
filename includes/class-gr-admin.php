@@ -15,6 +15,23 @@ class GRREVIEW_Admin {
     public static function init() {
         add_action( 'admin_menu', array( __CLASS__, 'add_admin_menu' ) );
         add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_admin_assets' ) );
+        add_action( 'wp_ajax_grreview_save_place_id', array( __CLASS__, 'ajax_save_place_id' ) );
+    }
+
+    /**
+     * AJAX handler to save connected Google Place ID
+     */
+    public static function ajax_save_place_id() {
+        check_ajax_referer( 'grreview_admin_nonce', 'nonce' );
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_send_json_error( array( 'message' => 'Permission denied' ) );
+        }
+        $place_id = sanitize_text_field( wp_unslash( $_POST['place_id'] ?? '' ) );
+        update_option( 'grreview_connected_place_id', $place_id );
+        wp_send_json_success( array(
+            'place_id' => $place_id,
+            'message'  => 'Saved successfully'
+        ) );
     }
 
     /**
@@ -54,8 +71,9 @@ class GRREVIEW_Admin {
         wp_enqueue_script( 'grreview-admin-js', GRREVIEW_PLUGIN_URL . 'assets/js/admin.js', array( 'jquery', 'grreview-widget-engine' ), $js_ver, true );
 
         wp_localize_script( 'grreview-admin-js', 'grreviewAdminData', array(
-            'ajax_url' => admin_url( 'admin-ajax.php' ),
-            'nonce'    => wp_create_nonce( 'grreview_admin_nonce' ),
+            'ajax_url'       => admin_url( 'admin-ajax.php' ),
+            'nonce'          => wp_create_nonce( 'grreview_admin_nonce' ),
+            'saved_place_id' => get_option( 'grreview_connected_place_id', '' ),
         ) );
     }
 
@@ -63,6 +81,8 @@ class GRREVIEW_Admin {
      * Render the Admin Dashboard & Studio Page
      */
     public static function render_admin_page() {
+        $saved_place_id = get_option( 'grreview_connected_place_id', '' );
+        $default_widget_id = ! empty( $saved_place_id ) ? $saved_place_id : 'preset_dental';
         ?>
         <div class="wrap gr-admin-wrap">
             
@@ -130,7 +150,7 @@ class GRREVIEW_Admin {
                                 <span class="gr-terminal-tag">Shortcode</span>
                             </div>
                             <div class="gr-terminal-input-wrap">
-                                <input type="text" id="grShortcodeOutput" readonly value='[grreview_google_reviews id="preset_dental" layout="carousel"]' class="gr-terminal-input">
+                                <input type="text" id="grShortcodeOutput" readonly value='[grreview_google_reviews id="<?php echo esc_attr( $default_widget_id ); ?>" layout="carousel"]' class="gr-terminal-input">
                                 <button type="button" id="btnCopyShortcode" class="gr-btn-copy" title="Copy to clipboard">
                                     <span class="gr-copy-icon">📋</span>
                                     <span class="gr-copy-label"><?php esc_html_e( 'Copy Shortcode', 'gr-review-reviews-widget-for-google' ); ?></span>
@@ -189,10 +209,41 @@ class GRREVIEW_Admin {
                             </select>
                         </div>
 
-                        <!-- Business Preset Selector Pills -->
+                        <!-- Business Review Source Selector -->
                         <div class="gr-form-group">
-                            <label><?php esc_html_e( '2. Sample Business Preset (5 Authentic Reviews Each):', 'gr-review-reviews-widget-for-google' ); ?></label>
-                            <div class="gr-presets-stack" id="grPresetPills">
+                            <label><?php esc_html_e( '2. Google Reviews Source:', 'gr-review-reviews-widget-for-google' ); ?></label>
+
+                            <!-- Source Tabs: Connect My Business vs Sample Demo Presets -->
+                            <div style="display:flex; gap:8px; margin-bottom:12px;">
+                                <button type="button" class="gr-source-tab <?php echo !empty($saved_place_id) ? 'active' : ''; ?>" id="tabSourceCustom" data-target="custom" style="flex:1; padding:10px; border:2px solid <?php echo !empty($saved_place_id) ? '#2563eb' : '#e2e8f0'; ?>; border-radius:8px; background:<?php echo !empty($saved_place_id) ? '#eff6ff' : '#fff'; ?>; cursor:pointer; text-align:left;">
+                                    <div style="font-weight:700; font-size:13px; color:#1e293b;">📍 <?php esc_html_e( 'My Google Business', 'gr-review-reviews-widget-for-google' ); ?></div>
+                                    <div style="font-size:11px; color:#64748b;"><?php esc_html_e( 'Place ID or Custom Widget', 'gr-review-reviews-widget-for-google' ); ?></div>
+                                </button>
+                                <button type="button" class="gr-source-tab <?php echo empty($saved_place_id) ? 'active' : ''; ?>" id="tabSourcePreset" data-target="preset" style="flex:1; padding:10px; border:2px solid <?php echo empty($saved_place_id) ? '#2563eb' : '#e2e8f0'; ?>; border-radius:8px; background:<?php echo empty($saved_place_id) ? '#eff6ff' : '#fff'; ?>; cursor:pointer; text-align:left;">
+                                    <div style="font-weight:700; font-size:13px; color:#1e293b;">🎭 <?php esc_html_e( 'Demo Presets', 'gr-review-reviews-widget-for-google' ); ?></div>
+                                    <div style="font-size:11px; color:#64748b;"><?php esc_html_e( 'Instant Sample Reviews', 'gr-review-reviews-widget-for-google' ); ?></div>
+                                </button>
+                            </div>
+
+                            <!-- Custom Business Box -->
+                            <div id="grCustomBusinessBox" style="<?php echo empty($saved_place_id) ? 'display:none;' : ''; ?> background:#f8fafc; padding:14px; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:12px;">
+                                <label for="cfgCustomPlaceId" style="display:block; font-weight:600; font-size:13px; margin-bottom:6px; color:#0f172a;">
+                                    <?php esc_html_e( 'Enter Your Google Place ID or Widget ID:', 'gr-review-reviews-widget-for-google' ); ?>
+                                </label>
+                                <div style="display:flex; gap:8px;">
+                                    <input type="text" id="cfgCustomPlaceId" class="widefat" placeholder="<?php esc_attr_e( 'e.g. ChIJD7fiBh9u5kcRYJSMaMO_thu or your business name', 'gr-review-reviews-widget-for-google' ); ?>" value="<?php echo esc_attr( $saved_place_id ); ?>" style="padding:8px 12px; border-radius:6px; border:1px solid #cbd5e1; font-size:13px;">
+                                    <button type="button" id="btnApplyPlaceId" class="button button-primary" style="white-space:nowrap; padding:0 14px; font-weight:600;">
+                                        <?php esc_html_e( 'Apply ⚡', 'gr-review-reviews-widget-for-google' ); ?>
+                                    </button>
+                                </div>
+                                <span id="grPlaceIdNotice" style="display:none; margin-top:6px; font-size:12px; color:#16a34a; font-weight:600;"></span>
+                                <p style="margin:8px 0 0; font-size:11px; color:#64748b; line-height:1.4;">
+                                    💡 <?php esc_html_e( 'Find your Place ID by searching your business on Google Maps, or enter any widget ID created in the Cloud Studio.', 'gr-review-reviews-widget-for-google' ); ?>
+                                </p>
+                            </div>
+
+                            <!-- Business Preset Selector Pills -->
+                            <div class="gr-presets-stack" id="grPresetPills" style="<?php echo !empty($saved_place_id) ? 'display:none;' : ''; ?>">
                                 <button type="button" class="gr-preset-pill active" data-val="preset_dental">
                                     <span class="gr-preset-avatar">🦷</span>
                                     <div class="gr-preset-meta">

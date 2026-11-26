@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name: GR Review – Reviews Widget for Google
+ * Plugin Name: Google Reviews Widget – Customer Reviews, Testimonials & Star Rating Slider (GR Review)
  * Plugin URI: https://besthelptool.com/grreview/
  * Description: Embed responsive customer testimonials and Google star ratings on your WordPress site. Includes Carousel, Masonry Grid, List, Floating Badge, and Compact Pill formats with zero page speed penalty.
- * Version: 1.0.2
+ * Version: 1.0.3
  * Requires at least: 5.6
  * Requires PHP: 7.4
  * Author: BestHelpTool
@@ -19,7 +19,7 @@
 defined( 'ABSPATH' ) || exit;
 
 // Define Plugin Constants with unique >=4 character prefix
-define( 'GRREVIEW_VERSION', '1.0.2' );
+define( 'GRREVIEW_VERSION', '1.0.3' );
 define( 'GRREVIEW_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GRREVIEW_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'GRREVIEW_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );

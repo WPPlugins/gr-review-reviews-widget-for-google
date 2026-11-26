@@ -25,9 +25,14 @@ class GRREVIEW_Shortcode {
      * @return string HTML output.
      */
     public static function render_shortcode( $atts ) {
+        $saved_id = get_option( 'grreview_connected_place_id', 'preset_dental' );
+        if ( empty( $saved_id ) ) {
+            $saved_id = 'preset_dental';
+        }
+
         $atts = shortcode_atts(
             array(
-                'id'         => 'preset_dental',
+                'id'         => $saved_id,
                 'layout'     => 'carousel',
                 'theme'      => 'light',
                 'min_rating' => '4',
