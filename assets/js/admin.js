@@ -347,6 +347,44 @@
 
             $shortcodeBox.val(sc);
             reloadPreview();
+            updateCloudStudioLinks();
+        }
+
+        function updateCloudStudioLinks() {
+            var activeId = getActiveWidgetId();
+            var baseUrl = 'https://besthelptool.com/?ref=wp';
+            var currentBiz = null;
+
+            if (activeSource === 'custom' && window.grreviewAdminData && window.grreviewAdminData.connected_business_data) {
+                currentBiz = JSON.parse(JSON.stringify(window.grreviewAdminData.connected_business_data));
+            } else if (activeSource === 'manual' && manualReviews && manualReviews.length > 0) {
+                currentBiz = {
+                    business_name: (window.grreviewAdminData && window.grreviewAdminData.site_name) || 'Verified Customer Reviews',
+                    rating: parseFloat(calculateAvgRating(manualReviews)),
+                    total_reviews: manualReviews.length,
+                    google_url: 'https://maps.google.com',
+                    reviews: manualReviews,
+                    layout: $layoutSelect.val(),
+                    theme: $themeSelect.val(),
+                    min_rating: $ratingSelect.val()
+                };
+            }
+
+            if (currentBiz) {
+                currentBiz.layout = $layoutSelect.val();
+                currentBiz.theme = $themeSelect.val();
+                currentBiz.min_rating = $ratingSelect.val();
+                try {
+                    var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(currentBiz))));
+                    baseUrl = 'https://besthelptool.com/?id=' + encodeURIComponent(activeId) + '&name=' + encodeURIComponent(currentBiz.business_name || '') + '&ref=wp#config=' + encodeURIComponent(b64);
+                } catch(e) {
+                    baseUrl = 'https://besthelptool.com/?id=' + encodeURIComponent(activeId) + '&name=' + encodeURIComponent(currentBiz.business_name || '') + '&ref=wp';
+                }
+            } else if (activeId) {
+                baseUrl = 'https://besthelptool.com/?id=' + encodeURIComponent(activeId) + '&ref=wp';
+            }
+
+            $('.gr-btn-gradient, .gr-btn-sync').attr('href', baseUrl);
         }
 
         function reloadPreview() {

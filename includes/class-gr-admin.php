@@ -237,6 +237,14 @@ class GRREVIEW_Admin {
         if ( 'custom' === $active_source && ! empty( $connected_biz ) ) {
             $extra_stage_attrs = ' data-config="' . esc_attr( wp_json_encode( $connected_biz ) ) . '"';
         }
+
+        $cloud_studio_url = 'https://besthelptool.com/?ref=wp';
+        if ( ! empty( $connected_biz ) ) {
+            $b64_config = base64_encode( wp_json_encode( $connected_biz ) );
+            $cloud_studio_url = 'https://besthelptool.com/?id=' . rawurlencode( $default_widget_id ) . '&name=' . rawurlencode( $connected_name ? $connected_name : ( $connected_biz['business_name'] ?? '' ) ) . '&ref=wp#config=' . rawurlencode( $b64_config );
+        } elseif ( ! empty( $saved_place_id ) ) {
+            $cloud_studio_url = 'https://besthelptool.com/?id=' . rawurlencode( $saved_place_id ) . '&ref=wp';
+        }
         ?>
         <div class="wrap gr-admin-wrap">
             
@@ -269,7 +277,7 @@ class GRREVIEW_Admin {
                             <span>👑</span> <?php esc_html_e( 'Pro ($2.99/mo) ↓', 'gr-review-reviews-widget-for-google' ); ?>
                         </a>
 
-                        <a href="https://besthelptool.com/" target="_blank" rel="noopener noreferrer" class="gr-btn-gradient">
+                        <a href="<?php echo esc_url( $cloud_studio_url ); ?>" target="_blank" rel="noopener noreferrer" class="gr-btn-gradient">
                             <span>🚀</span> <?php esc_html_e( 'Cloud Studio & Generator ↗', 'gr-review-reviews-widget-for-google' ); ?>
                         </a>
                         <a href="https://besthelptool.com/protools/" target="_blank" rel="noopener noreferrer" class="gr-btn-secondary">
@@ -606,7 +614,7 @@ class GRREVIEW_Admin {
                             </div>
                         </div>
                         
-                        <a href="https://besthelptool.com/" target="_blank" rel="noopener noreferrer" class="gr-btn-sync">
+                        <a href="<?php echo esc_url( $cloud_studio_url ); ?>" target="_blank" rel="noopener noreferrer" class="gr-btn-sync">
                             <span>✨</span> <?php esc_html_e( 'Generate Custom Widget on BestHelpTool.com ↗', 'gr-review-reviews-widget-for-google' ); ?>
                         </a>
 

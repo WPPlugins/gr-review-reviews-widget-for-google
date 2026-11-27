@@ -4,7 +4,7 @@ Donate link: https://besthelptool.com/
 Tags: google-reviews, reviews-widget, google-business-reviews, testimonials, customer-reviews
 Requires at least: 5.6
 Tested up to: 7.1.5
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -214,6 +214,10 @@ Yes! Use the built-in rating filter to display only 4-star and 5-star reviews, o
 
 == Changelog ==
 
+= 1.0.9 =
+* Feature: Added seamless bidirectional Cloud Studio deep-linking.
+* Saved WordPress Google reviews, manual testimonials, layouts, and styles now automatically copy over to the live cloud widget studio on BestHelpTool.com upon clicking Cloud Studio & Generator.
+
 = 1.0.8 =
 * Enhanced Google Business Sync: Added real-time visual Connected Business Card with instant status, rating, total reviews, and review count.
 * Added smooth auto-scroll to live interactive preview upon successful Google sync.
@@ -267,6 +271,9 @@ Yes! Use the built-in rating filter to display only 4-star and 5-star reviews, o
 * Shortcode `[grreview_google_reviews]` with customizable layout attributes.
 
 == Upgrade Notice ==
+
+= 1.0.9 =
+* Seamlessly copies saved WordPress business reviews and settings to the live BestHelpTool.com Cloud Studio on click.
 
 = 1.0.8 =
 * Adds visual Connected Business status card, instant preview synchronization, and direct cloud sync fallback.
