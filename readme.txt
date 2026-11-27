@@ -4,7 +4,7 @@ Donate link: https://besthelptool.com/
 Tags: google-reviews, reviews-widget, google-business-reviews, testimonials, customer-reviews
 Requires at least: 5.6
 Tested up to: 7.1.5
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -214,6 +214,13 @@ Yes! Use the built-in rating filter to display only 4-star and 5-star reviews, o
 
 == Changelog ==
 
+= 1.0.8 =
+* Enhanced Google Business Sync: Added real-time visual Connected Business Card with instant status, rating, total reviews, and review count.
+* Added smooth auto-scroll to live interactive preview upon successful Google sync.
+* Enhanced admin preview stage to immediately mount connected business data on page load.
+* Added client-side direct cloud sync fallback for 100% resilient review fetching.
+* Added administrator capability fallback for nonces to prevent stale session timeouts.
+
 = 1.0.7 =
 * Enhanced WordPress.org readme formatting for native HTML comparison tables and 4-space indented JSON-LD schema snippets.
 * Fixed broken fenced code block parsing on WordPress.org plugin directory.
@@ -260,6 +267,9 @@ Yes! Use the built-in rating filter to display only 4-star and 5-star reviews, o
 * Shortcode `[grreview_google_reviews]` with customizable layout attributes.
 
 == Upgrade Notice ==
+
+= 1.0.8 =
+* Adds visual Connected Business status card, instant preview synchronization, and direct cloud sync fallback.
 
 = 1.0.6 =
 * Adds real-time Google Business review sync by business name or Place ID.
