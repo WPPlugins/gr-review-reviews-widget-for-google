@@ -293,40 +293,6 @@ class GRREVIEW_Admin {
                 <!-- Left Column: Controls & Shortcode Generator -->
                 <div class="gr-admin-col-left">
                     
-                    <!-- Shortcode Quick-Copy Terminal Box -->
-                    <div class="gr-card gr-card-shortcode">
-                        <div class="gr-card-header-flex">
-                            <div>
-                                <h3>📋 <?php esc_html_e( 'Your Live WordPress Shortcode', 'gr-review-reviews-widget-for-google' ); ?></h3>
-                                <p class="gr-card-desc"><?php esc_html_e( 'Copy and paste anywhere on your site (posts, pages, Gutenberg, Elementor, widgets):', 'gr-review-reviews-widget-for-google' ); ?></p>
-                            </div>
-                        </div>
-                        
-                        <div class="gr-terminal-box">
-                            <div class="gr-terminal-header">
-                                <div class="gr-terminal-dots">
-                                    <span class="gr-dot-red"></span>
-                                    <span class="gr-dot-yellow"></span>
-                                    <span class="gr-dot-green"></span>
-                                </div>
-                                <span class="gr-terminal-tag">Shortcode</span>
-                            </div>
-                            <div class="gr-terminal-input-wrap">
-                                <input type="text" id="grShortcodeOutput" readonly value='[grreview_google_reviews id="<?php echo esc_attr( $default_widget_id ); ?>" layout="carousel"]' class="gr-terminal-input">
-                                <button type="button" id="btnCopyShortcode" class="gr-btn-copy" title="Copy to clipboard">
-                                    <span class="gr-copy-icon">📋</span>
-                                    <span class="gr-copy-label"><?php esc_html_e( 'Copy Shortcode', 'gr-review-reviews-widget-for-google' ); ?></span>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="gr-shortcode-hints">
-                            <span>🧩 Gutenberg Block</span> &bull; 
-                            <span>🎨 Elementor &amp; Divi</span> &bull; 
-                            <span>🧱 Bricks &amp; Oxygen</span> &bull; 
-                            <span>⚡ High-Speed PHP</span>
-                        </div>
-                    </div>
-
                     <!-- Widget Customizer Form -->
                     <div class="gr-card gr-card-customizer">
                         <h3>⚙️ <?php esc_html_e( 'Configure Display & Layout', 'gr-review-reviews-widget-for-google' ); ?></h3>
@@ -370,6 +336,36 @@ class GRREVIEW_Admin {
                                 <option value="floating">Floating Badge</option>
                             </select>
                         </div>
+
+                        <!-- Theme & Filter Two-Column Controls -->
+                        <div class="gr-form-row-2col">
+                            <div class="gr-form-group">
+                                <label><?php esc_html_e( 'Theme Style:', 'gr-review-reviews-widget-for-google' ); ?></label>
+                                <div class="gr-theme-toggle-group" id="grThemePills">
+                                    <button type="button" class="gr-theme-pill active" data-val="light">
+                                        <span>☀️</span> Light
+                                    </button>
+                                    <button type="button" class="gr-theme-pill" data-val="dark">
+                                        <span>🌙</span> Dark
+                                    </button>
+                                </div>
+                                <select id="cfgTheme" class="screen-reader-text">
+                                    <option value="light" selected>Light</option>
+                                    <option value="dark">Dark</option>
+                                </select>
+                            </div>
+
+                            <div class="gr-form-group">
+                                <label for="cfgMinRating"><?php esc_html_e( 'Filter Min Rating:', 'gr-review-reviews-widget-for-google' ); ?></label>
+                                <select id="cfgMinRating" class="widefat gr-select-styled">
+                                    <option value="4" selected>⭐ 4★ & 5★ reviews only</option>
+                                    <option value="5">⭐⭐⭐⭐⭐ 5★ reviews exclusively</option>
+                                    <option value="1">🌟 Show all reviews</option>
+                                </select>
+                            </div>
+                        </div>
+
+
 
                         <!-- Business Review Source Selector -->
                         <div class="gr-form-group">
@@ -521,34 +517,41 @@ class GRREVIEW_Admin {
                             </select>
                         </div>
 
-                        <!-- Theme & Filter Two-Column Controls -->
-                        <div class="gr-form-row-2col">
-                            <div class="gr-form-group">
-                                <label><?php esc_html_e( 'Theme Style:', 'gr-review-reviews-widget-for-google' ); ?></label>
-                                <div class="gr-theme-toggle-group" id="grThemePills">
-                                    <button type="button" class="gr-theme-pill active" data-val="light">
-                                        <span>☀️</span> Light
-                                    </button>
-                                    <button type="button" class="gr-theme-pill" data-val="dark">
-                                        <span>🌙</span> Dark
-                                    </button>
-                                </div>
-                                <select id="cfgTheme" class="screen-reader-text">
-                                    <option value="light" selected>Light</option>
-                                    <option value="dark">Dark</option>
-                                </select>
-                            </div>
+                    </div>
 
-                            <div class="gr-form-group">
-                                <label for="cfgMinRating"><?php esc_html_e( 'Filter Min Rating:', 'gr-review-reviews-widget-for-google' ); ?></label>
-                                <select id="cfgMinRating" class="widefat gr-select-styled">
-                                    <option value="4" selected>⭐ 4★ & 5★ reviews only</option>
-                                    <option value="5">⭐⭐⭐⭐⭐ 5★ reviews exclusively</option>
-                                    <option value="1">🌟 Show all reviews</option>
-                                </select>
+
+                    <!-- Shortcode Quick-Copy Terminal Box -->
+                    <div class="gr-card gr-card-shortcode">
+                        <div class="gr-card-header-flex">
+                            <div>
+                                <h3>📋 <?php esc_html_e( 'Your Live WordPress Shortcode', 'gr-review-reviews-widget-for-google' ); ?></h3>
+                                <p class="gr-card-desc"><?php esc_html_e( 'Copy and paste anywhere on your site (posts, pages, Gutenberg, Elementor, widgets):', 'gr-review-reviews-widget-for-google' ); ?></p>
                             </div>
                         </div>
-
+                        
+                        <div class="gr-terminal-box">
+                            <div class="gr-terminal-header">
+                                <div class="gr-terminal-dots">
+                                    <span class="gr-dot-red"></span>
+                                    <span class="gr-dot-yellow"></span>
+                                    <span class="gr-dot-green"></span>
+                                </div>
+                                <span class="gr-terminal-tag">Shortcode</span>
+                            </div>
+                            <div class="gr-terminal-input-wrap">
+                                <input type="text" id="grShortcodeOutput" readonly value='[grreview_google_reviews id="<?php echo esc_attr( $default_widget_id ); ?>" layout="carousel"]' class="gr-terminal-input">
+                                <button type="button" id="btnCopyShortcode" class="gr-btn-copy" title="Copy to clipboard">
+                                    <span class="gr-copy-icon">📋</span>
+                                    <span class="gr-copy-label"><?php esc_html_e( 'Copy Shortcode', 'gr-review-reviews-widget-for-google' ); ?></span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="gr-shortcode-hints">
+                            <span>🧩 Gutenberg Block</span> &bull; 
+                            <span>🎨 Elementor &amp; Divi</span> &bull; 
+                            <span>🧱 Bricks &amp; Oxygen</span> &bull; 
+                            <span>⚡ High-Speed PHP</span>
+                        </div>
                     </div>
 
 

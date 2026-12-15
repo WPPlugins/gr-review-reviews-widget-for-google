@@ -1,10 +1,10 @@
 === Google Reviews Widget – Customer Reviews, Testimonials & Star Rating Slider (GR Review) ===
 Contributors: besthelptool
 Donate link: https://besthelptool.com/
-Tags: google-reviews, reviews-widget, google-business-reviews, testimonials, customer-reviews
+Tags: google-reviews, reviews-widget, google-business-reviews, aggregate-rating, theming
 Requires at least: 5.6
-Tested up to: 7.1.5
-Stable tag: 1.0.9
+Tested up to: 7.1
+Stable tag: 1.1.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -213,6 +213,12 @@ Yes! Use the built-in rating filter to display only 4-star and 5-star reviews, o
 1. WordPress Admin Studio Builder with Live Interactive Sandbox Preview, multi-layout selector, business presets, and one-click shortcode generator.
 
 == Changelog ==
+
+= 1.1.0 =
+* UX Layout Optimization: Positioned the Live WordPress Shortcode generator section directly below the Google Reviews Source connection section for a streamlined, intuitive workflow.
+* Google Reviews RPC Engine Upgrade: Added automated resolution for Google Maps Place Preview RPC endpoints, ensuring authentic patient and customer reviews are fetched for multi-location and list search listings.
+* Compatibility: Declared compatibility up to WordPress 7.1.
+* SEO Schema Documentation: Cleaned up JSON-LD structured data recipe formatting.
 
 = 1.0.9 =
 * Feature: Added seamless bidirectional Cloud Studio deep-linking.
