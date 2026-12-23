@@ -2,34 +2,126 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: GR Review – Reviews Widget for Google 1.0.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gr-review-reviews-widget-for-google\n"
+"Project-Id-Version: GR Review – Google Reviews Widget 1.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gr-review-reviews-widget-for-google/\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-16T18:30:00+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.8.1\n"
+"POT-Creation-Date: 2026-12-22T08:30:00+00:00\n"
 "X-Domain: gr-review-reviews-widget-for-google\n"
 
-#. Plugin Name of the plugin
-msgid "GR Review – Reviews Widget for Google"
+msgid "GR Review – Google Reviews Widget"
 msgstr ""
 
-#. Plugin URI of the plugin
-msgid "https://besthelptool.site/grreview/"
+msgid "GR Review"
 msgstr ""
 
-#. Description of the plugin
-msgid "Embed responsive customer testimonials and Google star ratings on your WordPress site. Includes Carousel, Masonry Grid, List, Floating Badge, and Compact Pill formats with zero page speed penalty."
+msgid "Google Reviews (GR Review)"
 msgstr ""
 
-#. Author of the plugin
-msgid "BestHelpTool"
+msgid "Carousel Slider"
 msgstr ""
 
-#. Author URI of the plugin
-msgid "https://besthelptool.site/"
+msgid "Spotlight Slider"
+msgstr ""
+
+msgid "Masonry Grid"
+msgstr ""
+
+msgid "Vertical Feed"
+msgstr ""
+
+msgid "Quote Wall"
+msgstr ""
+
+msgid "Rating Badge Pill"
+msgstr ""
+
+msgid "Stacked Rating Card"
+msgstr ""
+
+msgid "Mini Rating Strip"
+msgstr ""
+
+msgid "Summary Ribbon"
+msgstr ""
+
+msgid "Excellent Sticker"
+msgstr ""
+
+msgid "Floating Corner Badge"
+msgstr ""
+
+msgid "Review Collector Card"
+msgstr ""
+
+msgid "Auto (Match Page Language)"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Docs"
+msgstr ""
+
+msgid "Upgrade"
+msgstr ""
+
+msgid "Studio Builder"
+msgstr ""
+
+msgid "Schema & SEO"
+msgstr ""
+
+msgid "Install Check"
+msgstr ""
+
+msgid "Plans & Support"
+msgstr ""
+
+msgid "1. Review Source"
+msgstr ""
+
+msgid "2. Layout, Style & Language"
+msgstr ""
+
+msgid "3. Embed Shortcode or Gutenberg Block"
+msgstr ""
+
+msgid "External Service Disclosure"
+msgstr ""
+
+msgid "Fetch & Cache"
+msgstr ""
+
+msgid "Sync Now"
+msgstr ""
+
+msgid "Disconnect"
+msgstr ""
+
+msgid "Save as Site Default"
+msgstr ""
+
+msgid "Copy Shortcode"
+msgstr ""
+
+msgid "Live Interactive Preview"
+msgstr ""
+
+msgid "Check This Page"
+msgstr ""
+
+msgid "Save Schema Settings"
+msgstr ""
+
+msgid "Write a Review"
+msgstr ""
+
+msgid "Maybe Later"
+msgstr ""
+
+msgid "Already Reviewed"
 msgstr ""

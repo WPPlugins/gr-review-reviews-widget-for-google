@@ -1,294 +1,215 @@
-=== Google Reviews Widget – Customer Reviews, Testimonials & Star Rating Slider (GR Review) ===
+=== GR Review – Google Reviews Widget ===
 Contributors: besthelptool
 Donate link: https://besthelptool.com/
-Tags: google-reviews, reviews-widget, google-business-reviews, aggregate-rating, theming
-Requires at least: 5.6
-Tested up to: 7.1
-Stable tag: 1.1.0
+Tags: google reviews, google reviews widget, google reviews embed, business reviews, testimonials
+Requires at least: 5.8
+Tested up to: 7.2
+Stable tag: 1.2.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Embed responsive Google customer reviews, 5-star ratings & testimonials in Carousel, Grid, List or Floating badge. Fast, zero API keys, 100% free.
+Google reviews widget for WordPress — 12 free layouts, 18 languages (RTL), Gutenberg block & shortcode, local caching & schema. No API keys.
 
 == Description ==
 
-⭐ **Showcase verified Google business reviews & 5-star customer ratings on your WordPress site in 30 seconds** — Zero Google Cloud API keys, zero complex setup, sub-10ms lightweight engine, and 100% Core Web Vitals ready.
+**GR Review** is a fast, lightweight **Google reviews widget for WordPress** that lets you embed real Google Business reviews, star ratings, and customer testimonials in under a minute — **no Google Cloud API keys, no Google sign-in, no account required, and zero jQuery**.
 
-**Google Reviews Widget (GR Review)** is an ultra-fast, zero-dependency WordPress plugin engineered to embed your real Google Maps listing testimonials, star ratings, and verified customer feedback anywhere on your website. Build instant visitor trust, increase organic click-through rates (CTR), and turn prospective visitors into paying customers!
+Unlike cloud-only review widgets that cap your monthly page views, lock basic layouts behind paid accounts, or break if an external script goes down, GR Review **caches your synced reviews locally in WordPress**, includes **all 12 responsive layouts and 18 interface languages free**, and adds a built-in **manual testimonials builder** that works 100% offline.
 
-🚀 **Unlimited Page Views & 100% Free Forever** — Unlike other plugins that limit your monthly traffic, cap your review displays, or lock responsive layouts behind high subscriptions, GR Review provides unlimited views, unlimited widget embeds, and full mobile responsiveness.
+[Live Online Studio & Demos](https://besthelptool.com/) | [GR Review Pro ($2.99/mo)](https://3784150980641.gumroad.com/l/kqzon) | [Developer Docs](https://besthelptool.com/gr-review-developer-docs-code-snippets/) | [Schema Guide](https://besthelptool.com/google-reviews-schema-recipe-wordpress/) | [Plugin Comparison](https://besthelptool.com/best-google-reviews-plugins-wordpress-comparison/)
 
-🔗 [🚀 Online Widget Studio & Live Demos](https://besthelptool.com/) | [👑 Upgrade to Pro White-Label ($2.99/mo)](https://3784150980641.gumroad.com/l/kqzon) | [📖 Google Reviews Schema Recipe Guide](https://besthelptool.com/blog/google-reviews-schema-recipe-wordpress/) | [⚖️ WordPress Reviews Plugins Comparison (2026)](https://besthelptool.com/blog/best-google-reviews-plugins-wordpress-comparison/) | [🛠️ Developer Docs & Code Snippets](https://besthelptool.com/blog/gr-review-developer-docs-code-snippets/)
+= Why WordPress site owners choose GR Review =
 
----
+* **No Google API keys or Google sign-in** — search by business name & city, Place ID, or Google Maps URL and cache reviews locally in WordPress.
+* **Unlimited views & zero forced front-end branding** — no 200-view caps, no trial expiry, and no forced powered-by badge on your pages.
+* **12 free responsive layouts** — Carousel Slider, Spotlight Slider, Masonry Grid, Vertical Feed, Quote Wall, Rating Badge Pill, Stacked Rating Card, Mini Rating Strip, Summary Ribbon, Excellent Sticker, Floating Corner Drawer, and Review Collector Card.
+* **18 built-in interface languages (including RTL Arabic)** — English, Spanish, French, German, Italian, Portuguese, Dutch, Polish, Ukrainian, Arabic (RTL), Turkish, Hindi, Japanese, Chinese (Simplified), Korean, Swedish, Danish, and Romanian. Automatically detects page language (including WPML & Polylang). Original reviewer names and review text stay untouched.
+* **Local caching + daily auto-sync** — reviews are stored in WordPress options and optionally refreshed daily via WP-Cron after you connect a listing. Visitor browsers never make external API calls for cached reviews.
+* **Offline manual testimonials builder** — add, manage, and display custom customer reviews completely offline with clear "Customer Review" attribution.
+* **Native Gutenberg block + shortcode + classic widget** — search for **Google Reviews (GR Review)** in the block editor, paste `[grreview_google_reviews]`, or use Elementor, Divi, Bricks, Beaver Builder, or Oxygen.
+* **Optional JSON-LD structured data tab** — toggle `AggregateRating` and `Review` markup with a search preview illustration and honest Google eligibility guidance.
+* **One-click Install Check** — confirm your widget and script are live on any published page of your site right from wp-admin.
+* **Lightweight vanilla JS & conditional loading** — zero jQuery, ~18 KB gzipped single frontend engine, loaded **only** on pages that actually render a widget.
+* **Privacy-first explicit consent** — activating the plugin makes **zero** external requests. External sync only runs after you tick the disclosure checkbox and click **Fetch & Cache**.
+* **Multi-widget safe** — embed a Carousel on the homepage, a Mini Rating Strip in the hero, and a Floating Drawer across sections without duplicate DOM IDs.
 
-### 🌟 Why 10,000+ Webmasters & Agencies Choose GR Review
+= All 12 free layouts included =
 
-* 🔑 **Zero Google Cloud Console or API Keys** — Connect your verified Google business listing in 30 seconds. No Google Cloud billing account, credit card verification, or complex developer credentials required.
-* ⚡ **Sub-10ms Lightweight Performance** — Pure vanilla JavaScript under 12KB with zero jQuery dependency and zero render-blocking assets. Guaranteed green Google PageSpeed Insights and Core Web Vitals scores.
-* 🎨 **5 Beautiful High-Converting Layout Styles**:
-  * 🎠 **Interactive Touch Carousel Slider**: Smooth horizontal swipe carousel with touch gestures, navigation arrows, and pagination dots.
-  * 🧱 **Masonry Review Grid**: Dynamic multi-column responsive review wall that automatically adapts to desktop, tablet, and mobile screens.
-  * 📜 **Vertical Testimonial Feed**: Clean chronological review list perfect for dedicated customer story and case study landing pages.
-  * 📌 **Sticky Floating Corner Badge**: Minimal bottom-corner drawer badge that expands on click without obstructing site content.
-  * 🏷️ **Compact Header & Footer Badge**: High-density star rating pill displaying your verified 4.9★ aggregate score and customer avatars.
-* 👁️ **Instant Interactive Sandbox Preview** — Test and preview all layouts, color schemes, and authentic business presets live inside wp-admin without network delay.
-* ✍️ **Direct "Write a Review" Call-to-Action** — High-converting CTA button linking customers directly to your Google Maps review dialog to harvest more 5-star reviews.
-* ⭐ **Smart Star Rating Filters** — Display only 4-star and 5-star reviews, or 5-star reviews exclusively, showcasing your best social proof.
-* ☀️ **Light & Dark Mode Theming** — Seamless styling matching any WordPress theme with customizable accent colors, star colors, and card border radii.
-* 🧩 **Universal Page Builder Compatibility** — 100% compatible with Gutenberg Block Editor, Elementor, Divi, Beaver Builder, Oxygen, Bricks, and classic widgets.
-* 🛡️ **Zero Database Bloat** — Zero heavy database tables or slow background queries; reviews render cleanly without bloating your MySQL database.
-* 🔍 **SEO & Rich Schema Ready** — Structured JSON-LD recipe guides to help search engines index aggregate review stars directly in Google search results.
+* **Carousel Slider** — multi-card horizontal touch slider with keyboard navigation, dots, and optional autoplay
+* **Spotlight Slider** — focused single-quote showcase with large stars and reviewer avatar
+* **Masonry Grid** — responsive multi-column wall of customer reviews
+* **Vertical Feed** — clean chronological review list for landing pages and testimonials pages
+* **Quote Wall** — editorial blockquote cards with prominent quote marks
+* **Rating Badge Pill** — compact rounded badge with overlapping avatar stack
+* **Stacked Rating Card** — centered trust card with "EXCELLENT", large score, stars, and review count
+* **Mini Rating Strip** — ultra-compact inline rating strip for hero sections and product pages
+* **Summary Ribbon** — horizontal full-width trust bar with featured snippet and review CTA
+* **Excellent Sticker** — bold score seal for sidebars, checkout trust sections, and footers
+* **Floating Corner Badge** — sticky bottom-left or bottom-right button with expandable review drawer
+* **Review Collector Card** — clean card inviting happy customers to leave a review on Google
 
----
+= Transparent pricing: Free WordPress plugin vs Optional Cloud Pro =
 
-### 📊 Feature Comparison: GR Review vs. Other Review Plugins
+* **Free ($0 forever)** — All 12 layouts, 18 languages (incl. RTL), Gutenberg block, shortcode, classic widget, local caching, daily auto-sync, manual testimonials builder, optional JSON-LD schema, Install Check, and unlimited page views. No account or credit card required.
+* **GR Review Pro ($2.99/month, optional via Gumroad)** — [Upgrade on Gumroad](https://3784150980641.gumroad.com/l/kqzon) for extended live cloud review sets (10+ reviews), 100% white-label cross-platform embeds for Shopify, Wix, Squarespace, Webflow, and raw HTML, extra styling controls, and priority email support. Cancel anytime.
 
-* 🔑 **Google Cloud API Key Required?**
-  * **GR Review**: ❌ None needed (30-second direct sync, zero billing setup)
-  * **Trustindex**: ❌ None needed
-  * **RichPlugins**: ⚠️ Requires Google Cloud Console & API credentials
-  * **Elfsight**: ❌ None needed
+= Shortcode examples =
 
-* ♾️ **Monthly Visitor / View Limits**:
-  * **GR Review**: 🟢 **Unlimited Page Views** (100% Free Forever)
-  * **Trustindex**: ⚠️ Capped in free plan
-  * **RichPlugins**: ⚠️ Limited in free tier
-  * **Elfsight**: ❌ Strict 200 views/mo limit (widget stops displaying)
+Basic embed using your connected default source:
+`[grreview_google_reviews]`
 
-* ⭐ **Maximum Reviews Displayed**:
-  * **GR Review**: 🟢 Up to 10 verified Google reviews
-  * **Trustindex**: ⚠️ 10 reviews
-  * **RichPlugins**: ⚠️ 5 reviews only
-  * **Elfsight**: ⚠️ 10 reviews
+Custom layout, theme, language, limit, and sorting:
+`[grreview_google_reviews layout="carousel" theme="light" min_rating="4" limit="6" sort="highest" lang="auto"]`
 
-* ⚡ **Performance & Script Footprint**:
-  * **GR Review**: 🟢 **Sub-12 KB Pure Vanilla JS** (Zero jQuery, 100/100 Core Web Vitals)
-  * **Trustindex**: ⚠️ Heavy bundle (> 85 KB)
-  * **RichPlugins**: ⚠️ Requires jQuery (> 65 KB)
-  * **Elfsight**: 🔴 Heavy iframe bundle (> 120 KB)
+Compact rating badge for headers or hero sections:
+`[grreview_google_reviews layout="mini_badge" theme="dark"]`
 
-* 💎 **Pro White-Label Pricing**:
-  * **GR Review**: 💎 **$2.99 / month** (Affordable, agency-friendly)
-  * **Trustindex**: ❌ $65 – $120 / year
-  * **RichPlugins**: ❌ $85 / year
-  * **Elfsight**: ❌ $10 – $30 / month recurring
+Floating corner badge on the bottom left:
+`[grreview_google_reviews layout="floating" position="left"]`
 
----
+Manual offline testimonials in a Quote Wall:
+`[grreview_google_reviews id="manual" layout="quote" theme="transparent"]`
 
-### 👑 Simple 2-Plan Pricing: Free vs Pro White-Label ($2.99/month)
+Supported attributes: `id`, `layout` (`carousel`, `slider`, `grid`, `list`, `quote`, `badge`, `badge_card`, `mini_badge`, `ribbon`, `sticker`, `floating`, `cta`), `theme` (`light`, `dark`, `transparent`, `auto`), `min_rating` (`1`–`5`), `limit` (`1`–`30`), `sort` (`default`, `highest`, `lowest`), `lang` (`auto`, `en`, `es`, `fr`, `de`, `it`, `pt`, `nl`, `pl`, `uk`, `ar`, `tr`, `hi`, `ja`, `zh`, `ko`, `sv`, `da`, `ro`), `position` (`right`, `left`), `accent` (hex), `star_color` (hex), `radius` (e.g. `16px`), `autoplay` (`true`/`false`), `hide_empty` (`true`/`false`), `class`.
 
-GR Review is 100% free and fully functional. For agencies and webmasters who require completely unbranded widgets without attribution and higher display capacity, we offer a simple Pro plan:
+Aliases `[grreview_reviews]` and `[gr_google_reviews]` are supported for backwards compatibility.
 
-* 🟢 **Free Plan ($0 / forever)**:
-  * 1 Website Embed
-  * Up to 5 Google Reviews Displayed
-  * Interactive Carousel, Grid, List, Floating & Badge Layouts
-  * Instant 1-Line Embed Code & Shortcode
-  * Zero Login • Zero Signup • No Account
-  * Includes subtle "Verified by Google Reviews" badge
+= How to get started in 3 steps =
 
-* 👑 **Pro Plan ($2.99/month)** — [Upgrade on Gumroad ($2.99/month) &rarr;](https://3784150980641.gumroad.com/l/kqzon)
-  * **100% White–Label** — Completely remove all watermarks and branding
-  * **10 Live Google Reviews Displayed** per widget
-  * **1 Live Widget Embed** (Single Website / Location)
-  * All 5 Layouts (Carousel, Grid, Feed, Floating Badge, Pill)
-  * Custom colors, dark mode & custom styling
-  * Works on WordPress, Shopify, Wix, Squarespace, HTML
-  * Instant Activation • Zero License Keys
-
----
-
-### 📋 Shortcode Options & Customization Attributes
-
-Embed your review widget anywhere using the simple `[grreview_google_reviews]` shortcode:
-
-`[grreview_google_reviews id="YOUR_PLACE_ID" layout="carousel" theme="light" min_rating="4"]`
-
-#### Available Shortcode Parameters:
-* 🆔 `id` — Your business preset or custom Google Place ID (e.g., `preset_dental`, `preset_bakery`, `preset_law`, or custom identifier). Default: `preset_dental`.
-* 🎨 `layout` — Widget layout style (`carousel`, `grid`, `list`, `badge`, `floating`). Default: `carousel`.
-* ☀️ `theme` — Color scheme (`light`, `dark`). Default: `light`.
-* ⭐ `min_rating` — Minimum star rating filter (`4` for 4+ stars, `5` for 5★ only, `1` for all reviews). Default: `4`.
-* 🏷️ `class` — Optional custom CSS class for granular styling.
-
----
-
-### 🔧 3-Step Quick Start Guide
-
-1. 📥 Install and activate the plugin via **Plugins &rarr; Add New** in WordPress.
-2. ⚙️ Navigate to **wp-admin &rarr; Google Reviews** to select your favorite layout (Carousel, Grid, List, Badge, or Floating) and theme style.
-3. 📋 Copy your generated shortcode `[grreview_google_reviews layout="carousel"]` and paste it into any page, post, or Elementor / Gutenberg block.
-
----
-
-### 🛠️ Google Reviews SEO Schema Recipe (Rich Star Snippets)
-
-Add aggregate star ratings to your Google search results using structured data. You can place this JSON-LD schema snippet in your theme header or an SEO plugin (replace with your business details):
-
-    {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "name": "Your Business Name",
-      "image": "https://example.com/logo.png",
-      "telephone": "+1-555-123-4567",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "123 Business Way",
-        "addressLocality": "Your City",
-        "addressRegion": "State",
-        "postalCode": "12345",
-        "addressCountry": "US"
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "184",
-        "bestRating": "5",
-        "worstRating": "1"
-      }
-    }
-
-For step-by-step instructions, read our [Google Reviews Schema Recipe Guide](https://besthelptool.com/blog/google-reviews-schema-recipe-wordpress/).
-
----
-
-== External Services ==
-
-This plugin relies on external services to fetch and display Google Business reviews:
-
-1. **BestHelpTool GR Review Cloud API**
-* **Service**: BestHelpTool GR Review API (https://besthelptool.site/grreview/)
-* **Purpose**: Fetches public Google Business review data (ratings, review text, author names, avatars, review dates) and widget layout configuration for the specified widget preset or ID.
-* **Data transmitted**: When a page containing the widget is viewed, the visitor's browser makes an HTTPS GET request to `https://besthelptool.site/grreview/api.php?action=get_widget&id=<widget_id>`. Only the widget preset identifier is transmitted. No personal data, IP tracking, cookies, or user credentials are sent or stored.
-* **Terms of Service**: https://besthelptool.site/terms-and-conditions/
-* **Privacy Policy**: https://besthelptool.site/privacy-policy-2/
-
-2. **Google Maps / Places Service**
-* **Service**: Google Maps (https://maps.google.com)
-* **Purpose**: Provides optional direct links for visitors to view your official business profile on Google Maps and submit verified reviews via the "Write a review" CTA button.
-* **Data transmitted**: User interaction only. When a user clicks the business name or "Write a review" button, they are redirected via standard HTTPS link to the business's public Google Maps URL.
-* **Terms of Service**: https://policies.google.com/terms
-* **Privacy Policy**: https://policies.google.com/privacy
+1. Install and activate **GR Review – Google Reviews Widget**.
+2. Open **GR Review** in wp-admin. Choose **Google Live** (tick consent and click **Fetch & Cache**), **Manual** (offline testimonials), or **Demo Presets**.
+3. Pick any of the 12 layouts, preview on Desktop/Mobile, then insert the **Google Reviews (GR Review)** Gutenberg block or paste the shortcode.
 
 == Installation ==
 
-### Automatic Installation via WordPress Admin:
-1. 🔌 Log in to your WordPress dashboard.
-2. 🔍 Go to **Plugins &rarr; Add New**.
-3. ⌨️ Search for `GR Review Google Reviews Widget`.
-4. 🚀 Click **Install Now** and then **Activate**.
+= Automatic installation =
+1. Go to **Plugins → Add New** in WordPress admin.
+2. Search for **GR Review** or **Google Reviews Widget**.
+3. Click **Install Now**, then **Activate**. (Activation makes zero external requests.)
+4. Open **GR Review** in the admin menu to configure your reviews.
 
-### Manual Installation via FTP:
-1. 📥 Download `gr-review-reviews-widget-for-google.zip`.
-2. 📁 Upload the `gr-review-reviews-widget-for-google` folder to your `/wp-content/plugins/` directory.
-3. ⚡ Activate the plugin through the **Plugins** menu in WordPress.
+= Manual installation =
+1. Upload the `gr-review-reviews-widget-for-google` folder to `/wp-content/plugins/`.
+2. Activate the plugin via **Plugins** in WordPress.
+3. Open **GR Review** in the left sidebar.
 
 == Frequently Asked Questions ==
 
-= 🔑 Do I need a Google Cloud API key? =
-No! You do not need a Google Cloud account, billing setup, or complex API key. The widget connects your listing details and verified customer ratings automatically with zero credentials.
+= Do I need a Google Cloud API key or Google account sign-in? =
+No. Search by business name and city, Google Place ID, or Google Maps URL right inside wp-admin after accepting the external service disclosure. Manual testimonials and demo presets work completely offline.
 
-= 🎨 Which layout styles are included in the free version? =
-All 5 layout styles are 100% free: Carousel Slider (touch-friendly swipe), Masonry Grid (multi-column wall), Vertical Testimonial Feed, Floating Corner Badge (expandable drawer), and Compact Rating Badge.
+= Are there monthly page view limits or forced branding? =
+No. Every install gets unlimited page views, all 12 responsive layouts, and zero forced front-end powered-by badges.
 
-= ⚡ Will this plugin slow down my WordPress site? =
-No! The client script is pure vanilla JavaScript under 12KB, loads asynchronously, and has zero external dependencies (no jQuery), keeping your Google PageSpeed and Core Web Vitals green.
+= Does activating this plugin send data to external servers? =
+No. Activation makes zero external requests. Your site only contacts `https://besthelptool.com/api.php` when you explicitly agree to the disclosure checkbox and click **Fetch & Cache** (and optionally once daily via WP-Cron afterward to refresh cached reviews). Cached reviews are served directly from WordPress without calling external APIs on visitor page loads.
 
-= 🧩 Does it work with Elementor, Divi, and other page builders? =
-Yes! Add a Shortcode or Custom HTML block in Elementor, Divi, Beaver Builder, Bricks, Oxygen, or Gutenberg and insert `[grreview_google_reviews]`.
+= Can I display more than one widget on the same page? =
+Yes. Version 1.2.0 assigns unique instance IDs to every widget, so you can place a Carousel, Mini Rating Strip, Review Collector Card, and Floating Corner Badge on the same page with zero conflicts.
 
-= 👑 How much does the Pro White-Label plan cost? =
-The Pro plan is just $2.99/month via secure Gumroad checkout at https://3784150980641.gumroad.com/l/kqzon. It gives you 100% white-label embeds with all branding removed, up to 10 live reviews displayed, and instant activation without requiring passwords or license keys.
+= Does it support Gutenberg, Elementor, Divi, and multilingual sites? =
+Yes. It includes a native **Google Reviews (GR Review)** Gutenberg block with sidebar controls, a classic sidebar widget, and shortcodes compatible with Elementor, Divi, Bricks, Beaver Builder, and Oxygen. All 18 UI languages work automatically with WordPress locale, WPML, and Polylang, including right-to-left (RTL) layout for Arabic.
 
-= 💎 Are there any hidden view limits or quotas? =
-No! Unlike competitors that shut off after 200 views per month, this plugin provides unlimited page views and embeds.
+= Can I filter which reviews are displayed by minimum star rating? =
+Yes. You can choose to show all reviews (1–5 stars), 4★ and 5★ reviews, or 5★ reviews only, as well as sort by default, highest first, or lowest first, and hide reviews without text.
 
-= 🔍 Can I filter out negative reviews? =
-Yes! Use the built-in rating filter to display only 4-star and 5-star reviews, or 5-star reviews exclusively.
+= Will enabling JSON-LD schema guarantee star ratings in Google search? =
+No. Google does not display star rich results for self-serving `LocalBusiness` or `Organization` reviews, and eligibility is never guaranteed. The Schema & SEO tab includes a direct link to Google's Rich Results Test and official documentation so you can verify eligible pages before publishing.
+
+= What does the optional Pro plan ($2.99/mo) add? =
+The WordPress plugin is complete and usable free forever. The optional Cloud Pro plan ($2.99/month via Gumroad at https://3784150980641.gumroad.com/l/kqzon) provides extended cloud review sets (10+ reviews), 100% white-label cross-platform embeds for Shopify, Wix, Squarespace, Webflow, and HTML, plus priority support.
+
+= Where can I get help or request features? =
+Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/gr-review-reviews-widget-for-google/) or browse our [Developer Docs](https://besthelptool.com/gr-review-developer-docs-code-snippets/).
 
 == Screenshots ==
 
-1. WordPress Admin Studio Builder with Live Interactive Sandbox Preview, multi-layout selector, business presets, and one-click shortcode generator.
+1. Studio Builder inside wp-admin — connect Google Live, add Manual Testimonials, or preview Demo Presets with all 12 free layouts.
+2. Explore 12 responsive layouts including Carousel Slider, Spotlight Slider, Masonry Grid, Vertical Feed, and Quote Wall.
+3. Compact badges, Stacked Rating Cards, Mini Rating Strips, Summary Ribbons, and Excellent Stickers for headers and checkout trust.
+4. Built-in 18-language interface switcher with automatic locale detection (WPML/Polylang) and right-to-left (RTL) Arabic support.
+5. Light, Dark, Transparent, and Auto (system preference) themes ready for any WordPress design.
+6. Native Gutenberg block with full Inspector Controls plus one-click shortcode generator.
+7. Offline Manual Testimonials Builder — manage customer reviews locally with clear Customer Review labels.
+8. Optional Schema & SEO tab with JSON-LD markup, search preview illustration, and honest Google eligibility guidance.
+9. Built-in Install Check verifies your widget and script are live on any published page of your site.
+10. Review Collector CTA Card and expandable Floating Corner Badge drawer (bottom-left or bottom-right).
+
+== External Services ==
+
+Activating this plugin makes **zero** external network requests. External services are only contacted as disclosed below:
+
+= 1. BestHelpTool GR Review API =
+* **Service URL:** https://besthelptool.com/api.php (HTTPS only)
+* **Purpose:** Retrieves public Google Business listing details and reviews when you search and cache a business in wp-admin, and optionally refreshes cached reviews once per day via WP-Cron.
+* **When contacted:** Only after an administrator explicitly agrees to the in-plugin disclosure and clicks **Fetch & Cache** (or **Sync Now**, or the scheduled daily refresh for an already-connected listing). Manual testimonials and demo presets never contact this API. Cached widgets serve data locally from WordPress options; visitor browsers only contact this API if you manually use a shortcode ID that is not cached locally.
+* **Data sent:** The business search query / Place ID / Maps URL entered by the administrator, the site URL (in HTTP user-agent), and plugin version. No WordPress passwords, user emails, or visitor personal data are sent.
+* **Privacy Policy:** https://besthelptool.site/privacy-policy-2/
+* **Terms of Service:** https://besthelptool.site/terms-and-conditions/
+
+= 2. Google Maps (Links & Optional Reviewer Avatars) =
+* **Service URL:** https://maps.google.com and Google-hosted reviewer avatar URLs returned with synced reviews
+* **Purpose:** "Write a review" and badge links open your public Google Maps listing when clicked. Synced reviewer profile images load lazily in the browser with safe local SVG-initials fallbacks.
+* **Data sent:** Standard browser navigation / image request headers (IP address and user-agent) only when a visitor clicks a link or loads an enabled Google avatar.
+* **Privacy Policy:** https://policies.google.com/privacy
+* **Terms of Service:** https://policies.google.com/terms
+
+= 3. WordPress.org Plugin Directory API (Optional, Admin Only) =
+* **Service URL:** https://api.wordpress.org/plugins/info/1.2/
+* **Purpose:** After you have consented and configured a widget, wp-admin checks the plugin's public review count (cached for 24 hours) so it can display a non-intrusive feedback prompt. No site content, user data, or account data is included.
+* **Privacy Policy:** https://wordpress.org/about/privacy/
 
 == Changelog ==
 
+= 1.2.0 =
+* Security: Fixed AJAX nonce verification logic on admin handlers, eliminated unescaped DOM `.html()` writes, enforced strict same-host validation in Install Check, validated remote URLs and CSS values, and removed inline `onerror` handlers for CSP compatibility.
+* Fixed critical bug: Resolved `widget.js` API base fallback that previously derived from local WordPress plugin URLs instead of `https://besthelptool.com`.
+* Fixed duplicate DOM IDs (`id="gr-review-widget"`, floating drawer IDs, half-star gradient IDs) so multiple widgets render cleanly on the same page.
+* New: Added real native Gutenberg block (`assets/js/block.js`) with layout, theme, language, sorting, limit, autoplay, and floating position controls.
+* New: Expanded from 5 to 12 free responsive layouts (added Spotlight Slider, Quote Wall, Stacked Rating Card, Mini Rating Strip, Summary Ribbon, Excellent Sticker, and Review Collector Card).
+* New: Added 18 built-in interface languages with auto-detection (WordPress, WPML, Polylang) and RTL layout for Arabic.
+* New: Added `transparent` and `auto` (system dark/light) themes, sorting (`default`, `highest`, `lowest`), display limit (`1–30`), `hide_empty`, `autoplay`, floating corner position (`left`/`right`), and custom accent/star/radius controls.
+* New: Added explicit external-service consent gate, local WP-options caching with **Sync Now**, **Disconnect**, and daily WP-Cron refresh.
+* New: Added **Schema & SEO** tab with optional JSON-LD output and honest Google eligibility guidance, plus **Install Check** tab to verify widgets are live on any page.
+* New: Added custom monochrome SVG admin menu icon, clean Plugins action links, full `uninstall.php` cleanup, honest "Customer Review" labeling for manual testimonials, and compliant WordPress.org feedback prompt.
+* Compliance & SEO: Removed broken `besthelptool.site` 404 fallback, updated Plugin URI to indexed `https://besthelptool.com/`, switched direct doc links to avoid 301 hops, updated readme tags/short description/headings to WordPress.org standards, and tested up to WordPress 7.2.
+
 = 1.1.0 =
-* UX Layout Optimization: Positioned the Live WordPress Shortcode generator section directly below the Google Reviews Source connection section for a streamlined, intuitive workflow.
-* Google Reviews RPC Engine Upgrade: Added automated resolution for Google Maps Place Preview RPC endpoints, ensuring authentic patient and customer reviews are fetched for multi-location and list search listings.
-* Compatibility: Declared compatibility up to WordPress 7.1.
-* SEO Schema Documentation: Cleaned up JSON-LD structured data recipe formatting.
+* Positioned the shortcode generator directly below the Google Reviews source section.
+* Upgraded Google Maps Place Preview resolution and cleaned up JSON-LD recipe formatting.
 
 = 1.0.9 =
-* Feature: Added seamless bidirectional Cloud Studio deep-linking.
-* Saved WordPress Google reviews, manual testimonials, layouts, and styles now automatically copy over to the live cloud widget studio on BestHelpTool.com upon clicking Cloud Studio & Generator.
+* Added bidirectional Cloud Studio deep-linking from wp-admin.
 
 = 1.0.8 =
-* Enhanced Google Business Sync: Added real-time visual Connected Business Card with instant status, rating, total reviews, and review count.
-* Added smooth auto-scroll to live interactive preview upon successful Google sync.
-* Enhanced admin preview stage to immediately mount connected business data on page load.
-* Added client-side direct cloud sync fallback for 100% resilient review fetching.
-* Added administrator capability fallback for nonces to prevent stale session timeouts.
+* Added Connected Business status card, auto-scroll to preview, and client sync improvements.
 
 = 1.0.7 =
-* Enhanced WordPress.org readme formatting for native HTML comparison tables and 4-space indented JSON-LD schema snippets.
-* Fixed broken fenced code block parsing on WordPress.org plugin directory.
-
+* Improved WordPress.org readme formatting.
 
 = 1.0.6 =
-* Feature: Automated Google Business reviews search and sync engine.
-* Type any business name, location, or Place ID to fetch real live Google reviews, ratings, and customer avatars.
-* Instant live preview synchronization and persistent in-database review caching.
+* Added automated Google Business reviews search and sync engine.
 
 = 1.0.5 =
-* Feature: Added in-dashboard "Manually Enter Reviews" builder.
-* Users can now create, manage, and display custom customer reviews and star ratings.
-* Instant offline live preview rendering for manual testimonials across Carousel, Grid, List, and Badge layouts.
+* Added in-dashboard Manual Reviews builder.
 
 = 1.0.4 =
-* Compatibility: Fully tested and certified compatible up to WordPress 7.1.5.
-* Removed outdated version notice.
+* Compatibility update for WordPress 7.1.
 
 = 1.0.3 =
-* Major ASO update: Optimized repository search title, tags, and AI search indexing.
-* Added direct in-admin Google Place ID and custom business identifier support.
-* Enhanced viral attribution and organic backlink loop.
-* Updated compatibility declaration for WordPress 7.1.5.
-* Added JSON-LD Rich Schema snippet for aggregate Google star ratings.
-* Synchronized screenshots with SVN assets repository.
+* Metadata update and JSON-LD recipe snippet.
 
 = 1.0.2 =
-* Updated pricing to Pro Plan ($2.99/month) with direct Gumroad checkout.
-* Added built-in rich demo reviews for BrightSmile Dental Studio, Artisan Bakery & Cafe, and Summit Legal Partners presets.
-* Fixed admin live widget interactive preview rendering without external network latency.
-* Updated all external documentation and generator links to besthelptool.com.
-* Added high-specificity WordPress admin styling and asset cache-busting.
+* Updated Pro plan link and added demo presets.
 
 = 1.0.1 =
-* WordPress.org Plugin Directory review compliance release.
-* Added comprehensive "External Services" disclosure in readme for BestHelpTool API and Google Maps.
-* Removed all license key checks, trialware mechanisms, and watermark locks; all features are 100% free and fully functional.
-* Standardized all declarations, hooks, script handles, and options with the unique `grreview_` prefix.
+* WordPress.org compliance update with External Services disclosure and `grreview_` prefixing.
 
 = 1.0.0 =
-* Initial public release.
-* 5 responsive layout options (Carousel, Grid, List, Floating, Badge).
-* Shortcode `[grreview_google_reviews]` with customizable layout attributes.
+* Initial public release with 5 layouts and `[grreview_google_reviews]` shortcode.
 
 == Upgrade Notice ==
 
-= 1.0.9 =
-* Seamlessly copies saved WordPress business reviews and settings to the live BestHelpTool.com Cloud Studio on click.
-
-= 1.0.8 =
-* Adds visual Connected Business status card, instant preview synchronization, and direct cloud sync fallback.
-
-= 1.0.6 =
-* Adds real-time Google Business review sync by business name or Place ID.
-
-= 1.0.5 =
-* Adds full in-admin manual review entry builder to create and display custom reviews.
-
-= 1.0.4 =
-* Fully certified and tested with WordPress 7.1.5.
+= 1.2.0 =
+Major security, reliability, and feature upgrade: fixes critical CSRF and multi-widget ID bugs, adds a real Gutenberg block, 12 free layouts, 18 languages (incl. RTL), explicit consent, local daily sync, Schema & SEO tab, and Install Check. Recommended for all users.
