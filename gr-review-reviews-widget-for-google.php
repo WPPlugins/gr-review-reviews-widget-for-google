@@ -3,7 +3,7 @@
  * Plugin Name: GR Review – Google Reviews Widget
  * Plugin URI: https://besthelptool.com/
  * Description: Google reviews widget for WordPress — 12 layouts, 18 languages (incl. RTL), Gutenberg block & shortcode, local caching, manual reviews & schema. No API keys.
- * Version: 1.2.0
+ * Version: 1.2.1
  * Requires at least: 5.8
  * Tested up to: 7.2
  * Requires PHP: 7.4
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'GRREVIEW_VERSION', '1.2.0' );
+define( 'GRREVIEW_VERSION', '1.2.1' );
 define( 'GRREVIEW_PLUGIN_FILE', __FILE__ );
 define( 'GRREVIEW_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GRREVIEW_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

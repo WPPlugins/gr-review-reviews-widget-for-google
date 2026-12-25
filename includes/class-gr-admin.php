@@ -803,9 +803,12 @@ class GRREVIEW_Admin {
 						<div class="gr-card">
 							<h3><?php esc_html_e( 'Quick Guides & Free Utilities', 'gr-review-reviews-widget-for-google' ); ?></h3>
 							<p class="gr-card-desc">
-								<a href="https://besthelptool.com/google-reviews-schema-recipe-wordpress/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Review Schema Recipe Guide', 'gr-review-reviews-widget-for-google' ); ?></a> &bull;
-								<a href="https://besthelptool.com/best-google-reviews-plugins-wordpress-comparison/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Plugin Comparison', 'gr-review-reviews-widget-for-google' ); ?></a> &bull;
-								<a href="https://besthelptool.com/gr-review-developer-docs-code-snippets/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Developer Docs & Snippets', 'gr-review-reviews-widget-for-google' ); ?></a> &bull;
+								<a href="https://besthelptool.com/google-review-link-generator/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Free Review Link Generator', 'gr-review-reviews-widget-for-google' ); ?></a> &bull;
+								<a href="https://besthelptool.com/google-review-qr-generator/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Free QR Code Generator', 'gr-review-reviews-widget-for-google' ); ?></a> &bull;
+								<a href="https://besthelptool.com/google-reviews-for-elementor/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Elementor Guide', 'gr-review-reviews-widget-for-google' ); ?></a> &bull;
+								<a href="https://besthelptool.com/google-reviews-for-woocommerce/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'WooCommerce Guide', 'gr-review-reviews-widget-for-google' ); ?></a> &bull;
+								<a href="https://besthelptool.com/google-reviews-schema-recipe-wordpress/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Schema Guide', 'gr-review-reviews-widget-for-google' ); ?></a> &bull;
+								<a href="https://besthelptool.com/gr-review-developer-docs-code-snippets/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Developer Docs', 'gr-review-reviews-widget-for-google' ); ?></a> &bull;
 								<a href="https://wordpress.org/support/plugin/gr-review-reviews-widget-for-google/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Support Forum', 'gr-review-reviews-widget-for-google' ); ?></a>
 							</p>
 						</div>

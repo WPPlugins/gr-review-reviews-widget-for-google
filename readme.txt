@@ -1,15 +1,15 @@
 === GR Review – Google Reviews Widget ===
 Contributors: besthelptool
 Donate link: https://besthelptool.com/
-Tags: google reviews, google reviews widget, google reviews embed, business reviews, testimonials
+Tags: google reviews, google reviews widget, review widget, review slider, business reviews
 Requires at least: 5.8
 Tested up to: 7.2
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Google reviews widget for WordPress — 12 free layouts, 18 languages (RTL), Gutenberg block & shortcode, local caching & schema. No API keys.
+Google reviews widget & slider — 12 free layouts, Elementor/WooCommerce/Gutenberg, 18 langs (RTL), local auto-sync & schema. No API keys.
 
 == Description ==
 
@@ -17,7 +17,7 @@ Google reviews widget for WordPress — 12 free layouts, 18 languages (RTL), Gut
 
 Unlike cloud-only review widgets that cap your monthly page views, lock basic layouts behind paid accounts, or break if an external script goes down, GR Review **caches your synced reviews locally in WordPress**, includes **all 12 responsive layouts and 18 interface languages free**, and adds a built-in **manual testimonials builder** that works 100% offline.
 
-[Live Online Studio & Demos](https://besthelptool.com/) | [GR Review Pro ($2.99/mo)](https://3784150980641.gumroad.com/l/kqzon) | [Developer Docs](https://besthelptool.com/gr-review-developer-docs-code-snippets/) | [Schema Guide](https://besthelptool.com/google-reviews-schema-recipe-wordpress/) | [Plugin Comparison](https://besthelptool.com/best-google-reviews-plugins-wordpress-comparison/)
+[Live Online Studio & Demos](https://besthelptool.com/) | [Free Review Link Generator](https://besthelptool.com/google-review-link-generator/) | [Free QR Generator](https://besthelptool.com/google-review-qr-generator/) | [GR Review Pro ($2.99/mo)](https://3784150980641.gumroad.com/l/kqzon) | [Developer Docs](https://besthelptool.com/gr-review-developer-docs-code-snippets/) | [Compare Plugins](https://besthelptool.com/gr-review-vs-trustindex/)
 
 = Why WordPress site owners choose GR Review =
 
@@ -75,6 +75,21 @@ Supported attributes: `id`, `layout` (`carousel`, `slider`, `grid`, `list`, `quo
 
 Aliases `[grreview_reviews]` and `[gr_google_reviews]` are supported for backwards compatibility.
 
+= Elementor, Divi, WooCommerce & Page Builder Ready =
+
+GR Review drops smoothly into every major WordPress page builder and e-commerce setup without extra add-ons:
+
+* **Elementor & Elementor Pro** — Paste `[grreview_google_reviews layout="carousel" theme="transparent"]` into any Shortcode widget so cards blend naturally into dark heroes, gradients, and global templates. See our [Elementor Google Reviews Guide](https://besthelptool.com/google-reviews-for-elementor/).
+* **WooCommerce Stores** — Add a compact `mini_badge` right below your Add to Cart button, a `ribbon` trust bar on your shop page, or a subtle `floating` corner badge on cart and checkout pages with zero monthly view limits. See our [WooCommerce Google Reviews Guide](https://besthelptool.com/google-reviews-for-woocommerce/).
+* **Divi, Bricks, Beaver Builder & Oxygen** — Drop the shortcode into a Code, Text, or Shortcode module with custom `accent`, `star_color`, and `radius` parameters to match your site palette. See our [Divi Google Reviews Guide](https://besthelptool.com/google-reviews-for-divi/).
+* **Block Editor (Gutenberg)** — Search for **Google Reviews (GR Review)** directly in the block inserter and configure layout, theme, language, minimum stars, sorting, display limit, autoplay, and floating corner position from the sidebar.
+
+= Free companion tools & honest comparisons =
+
+* [Free Google Review Link Generator](https://besthelptool.com/google-review-link-generator/) — Create a direct Google Write-a-Review popup link plus policy-compliant SMS, WhatsApp, and email templates.
+* [Free Google Review QR Code Generator](https://besthelptool.com/google-review-qr-generator/) — Print counter tents, stickers, and receipts that take happy customers straight to your Google review screen.
+* [GR Review vs Trustindex](https://besthelptool.com/gr-review-vs-trustindex/) | [vs RichPlugins](https://besthelptool.com/gr-review-vs-richplugins/) | [vs Smash Balloon](https://besthelptool.com/gr-review-vs-smash-balloon/) | [vs Elfsight](https://besthelptool.com/free-elfsight-alternative/) | [vs GR Widget](https://besthelptool.com/gr-review-vs-gr-widget/)
+
 = How to get started in 3 steps =
 
 1. Install and activate **GR Review – Google Reviews Widget**.
@@ -120,6 +135,27 @@ No. Google does not display star rich results for self-serving `LocalBusiness` o
 = What does the optional Pro plan ($2.99/mo) add? =
 The WordPress plugin is complete and usable free forever. The optional Cloud Pro plan ($2.99/month via Gumroad at https://3784150980641.gumroad.com/l/kqzon) provides extended cloud review sets (10+ reviews), 100% white-label cross-platform embeds for Shopify, Wix, Squarespace, Webflow, and HTML, plus priority support.
 
+= Can I use GR Review with Elementor, Elementor Pro, or Divi? =
+Yes. Drop the shortcode into an Elementor Shortcode widget or a Divi Code/Text module. Pass `theme="transparent"` to blend cleanly into custom section backgrounds, gradients, or dark heroes without double box borders.
+
+= Can I display Google reviews on WooCommerce product or checkout pages? =
+Yes. Use `layout="mini_badge"` below the Add to Cart button, `layout="ribbon"` on shop/category pages, or `layout="floating"` in the cart/checkout corner. Avoid enabling duplicate `AggregateRating` schema on WooCommerce product pages that already output product-level schema.
+
+= How does GR Review compare to Trustindex, RichPlugins, and Smash Balloon? =
+GR Review focuses on fast, Google-only WordPress sites with daily WP-Cron auto-sync, 12 free layouts, 18 built-in languages (incl. RTL), zero Google API keys, zero account creation, and optional $2.99/mo Cloud Pro. Multi-platform tools like Trustindex ($65+/yr for auto-updates), RichPlugins ($85+/yr bundle), and Smash Balloon ($98+/yr renewal) are strong choices when you need Yelp, TripAdvisor, Trustpilot, or Facebook combined in one feed.
+
+= Do I have to manually refresh reviews every 10 days? =
+No. Once you accept the external service disclosure and cache your listing, GR Review refreshes cached reviews automatically once per day via WP-Cron at $0 — or click **Sync Now** anytime inside wp-admin.
+
+= Does it support Arabic RTL and mixed-language reviews? =
+Yes. Version 1.2.1 switches the widget container to right-to-left (RTL) automatically for Arabic while applying `dir="auto"` to individual review text and ribbon snippets so English or mixed-language reviews stay properly readable inside RTL widgets.
+
+= Can I collect new Google reviews from my website visitors? =
+Yes. Use the built-in **Review Collector Card** (`layout="cta"`) or our free [Google Review Link Generator](https://besthelptool.com/google-review-link-generator/) and [QR Code Generator](https://besthelptool.com/google-review-qr-generator/). Remember never to offer incentives or selectively filter unhappy customers.
+
+= Can I customize colors, stars, border radius, and autoplay speed? =
+Yes. Pass `accent="#2563eb"`, `star_color="#fbbc04"`, `radius="16px"`, and `autoplay="true"` or `"false"` directly in the shortcode or adjust them visually in the Studio Builder.
+
 = Where can I get help or request features? =
 Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/gr-review-reviews-widget-for-google/) or browse our [Developer Docs](https://besthelptool.com/gr-review-developer-docs-code-snippets/).
 
@@ -161,6 +197,11 @@ Activating this plugin makes **zero** external network requests. External servic
 * **Privacy Policy:** https://wordpress.org/about/privacy/
 
 == Changelog ==
+
+= 1.2.1 =
+* New: Added `dir="auto"` bidirectional text support on review body text and summary ribbon snippets so mixed English/non-Arabic reviews render cleanly inside Arabic RTL widgets.
+* New: Added direct links inside wp-admin Quick Guides & Free Utilities to the Free Google Review Link Generator, Free QR Code Generator, Elementor Guide, and WooCommerce Guide.
+* Docs & ASO: Updated tags to high-relevance discovery terms (`google reviews`, `google reviews widget`, `review widget`, `review slider`, `business reviews`), added Elementor/Divi/WooCommerce integration guides, and expanded FAQs from 9 to 16 honest Q&As.
 
 = 1.2.0 =
 * Security: Fixed AJAX nonce verification logic on admin handlers, eliminated unescaped DOM `.html()` writes, enforced strict same-host validation in Install Check, validated remote URLs and CSS values, and removed inline `onerror` handlers for CSP compatibility.
@@ -210,6 +251,9 @@ Activating this plugin makes **zero** external network requests. External servic
 * Initial public release with 5 layouts and `[grreview_google_reviews]` shortcode.
 
 == Upgrade Notice ==
+
+= 1.2.1 =
+Adds bidirectional `dir="auto"` text polish for mixed-language RTL widgets, expanded Elementor/Divi/WooCommerce docs, and free Link/QR Generator utility shortcuts in wp-admin.
 
 = 1.2.0 =
 Major security, reliability, and feature upgrade: fixes critical CSRF and multi-widget ID bugs, adds a real Gutenberg block, 12 free layouts, 18 languages (incl. RTL), explicit consent, local daily sync, Schema & SEO tab, and Install Check. Recommended for all users.

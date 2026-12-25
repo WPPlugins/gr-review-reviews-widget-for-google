@@ -412,7 +412,7 @@
             (showGoogle ? GOOGLE_SVG : '') +
             '</div>' +
             (toggles.show_stars !== false ? renderStars(rating, starColor, 16) : '') +
-            '<p class="grr-review-text' + (isClamped ? ' grr-clamped' : '') + '">' + text + '</p>' +
+            '<p class="grr-review-text' + (isClamped ? ' grr-clamped' : '') + '" dir="auto">' + text + '</p>' +
             (isClamped ? '<button type="button" class="grr-read-more">' + escapeHtml(t(langCode, 'readMore')) + '</button>' : '') +
             '</article>';
     }
@@ -594,7 +594,7 @@
             html += '<blockquote class="grr-quote-card" style="margin:0;">' +
                 '<div class="grr-quote-mark" aria-hidden="true">“</div>' +
                 renderStars(r.rating || 5, starColor, 15) +
-                '<p class="grr-review-text">' + escapeHtml(r.text || '') + '</p>' +
+                '<p class="grr-review-text" dir="auto">' + escapeHtml(r.text || '') + '</p>' +
                 '<footer class="grr-quote-foot">' +
                 '<img class="grr-avatar" style="width:34px;height:34px;" src="' + escapeHtml(av) + '" data-grr-fallback="' + escapeHtml(fb) + '" alt="' + escapeHtml(r.author || '') + '" loading="lazy" referrerpolicy="no-referrer">' +
                 '<div><div style="font-weight:700;font-size:13px;color:var(--grr-text);">' + escapeHtml(r.author || 'Customer') + '</div>' +
@@ -664,7 +664,7 @@
             renderStars(ratingNum, starColor, 16) +
             '<strong>' + escapeHtml(ratingNum.toFixed(1)) + '</strong>' +
             '<span style="font-size:12px;color:var(--grr-muted);">(' + escapeHtml(total) + ' ' + escapeHtml(t(langCode, 'reviews')) + ')</span>' +
-            (snippet ? '<span class="grr-ribbon-snippet">' + escapeHtml(snippet) + '</span>' : '') +
+            (snippet ? '<span class="grr-ribbon-snippet" dir="auto">' + escapeHtml(snippet) + '</span>' : '') +
             '</div>' +
             '<a href="' + escapeHtml(googleUrl) + '" target="_blank" rel="noopener noreferrer" class="grr-btn-write" style="padding:7px 14px;font-size:12px;">' + escapeHtml(t(langCode, 'writeReview')) + '</a></div>';
     }
