@@ -1,10 +1,10 @@
 === GR Review – Google Reviews Widget ===
 Contributors: besthelptool
-Donate link: https://besthelptool.com/
+Donate link: https://3784150980641.gumroad.com/l/gr-review-donate
 Tags: google reviews, google reviews widget, review widget, review slider, business reviews
 Requires at least: 5.8
 Tested up to: 7.2
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -18,6 +18,12 @@ Google reviews widget & slider — 12 free layouts, Elementor/WooCommerce/Gutenb
 Unlike cloud-only review widgets that cap your monthly page views, lock basic layouts behind paid accounts, or break if an external script goes down, GR Review **caches your synced reviews locally in WordPress**, includes **all 12 responsive layouts and 18 interface languages free**, and adds a built-in **manual testimonials builder** that works 100% offline.
 
 [Live Online Studio & Demos](https://besthelptool.com/) | [Free Review Link Generator](https://besthelptool.com/google-review-link-generator/) | [Free QR Generator](https://besthelptool.com/google-review-qr-generator/) | [GR Review Pro ($2.99/mo)](https://3784150980641.gumroad.com/l/kqzon) | [Developer Docs](https://besthelptool.com/gr-review-developer-docs-code-snippets/) | [Compare Plugins](https://besthelptool.com/gr-review-vs-trustindex/)
+
+= Quick 95-second walkthrough video =
+
+See how to install GR Review, cache your Google Business reviews locally (no API keys), switch all 12 free layouts, and drop the Gutenberg block onto any page:
+
+[youtube https://www.youtube.com/watch?v=lN7l-UKvyWs]
 
 = Why WordPress site owners choose GR Review =
 
@@ -198,6 +204,9 @@ Activating this plugin makes **zero** external network requests. External servic
 
 == Changelog ==
 
+= 1.2.2 =
+* Docs: Added the official 95-second YouTube walkthrough video right in the WordPress.org plugin listing showing install, Fetch & Cache local sync, all 12 free layouts, 18 languages (incl. RTL), Gutenberg block, Elementor/Divi/WooCommerce shortcodes, Schema & SEO tab, and Install Check.
+
 = 1.2.1 =
 * New: Added `dir="auto"` bidirectional text support on review body text and summary ribbon snippets so mixed English/non-Arabic reviews render cleanly inside Arabic RTL widgets.
 * New: Added direct links inside wp-admin Quick Guides & Free Utilities to the Free Google Review Link Generator, Free QR Code Generator, Elementor Guide, and WooCommerce Guide.
@@ -251,6 +260,9 @@ Activating this plugin makes **zero** external network requests. External servic
 * Initial public release with 5 layouts and `[grreview_google_reviews]` shortcode.
 
 == Upgrade Notice ==
+
+= 1.2.2 =
+Documentation update adding the official 95-second walkthrough demo video to the plugin listing.
 
 = 1.2.1 =
 Adds bidirectional `dir="auto"` text polish for mixed-language RTL widgets, expanded Elementor/Divi/WooCommerce docs, and free Link/QR Generator utility shortcuts in wp-admin.
